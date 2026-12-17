@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IRIS Smart Seal Band website prototype</title>
+<meta name="claude:search" content="A clickable customer website prototype for the IRIS Lotus-Pea Smart Seal Band, a plastic-free lotus-leaf seal band with a butterfly pea freshness strip. Food businesses learn about the band, request free samples, order a monthly restock and manage their account; diners scan the QR to check freshness and origin. Clean green and white e-commerce style with English and Thai.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--g:#1d5c3b;--g7:#164a2f;--g1:#eaf3ec;--g0:#f5f9f6;--navy:#15233f;--pea:#2f3fb5;--pur:#6b3fa0;--yel:#9bb23a;--red:#a2472c;--gold:#c9a34e;--ink:#17211b;--mut:#56625a;--line:#dde6df;--r:14px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Inter,"IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+html[lang=th] body{font-family:"IBM Plex Sans Thai",Inter,sans-serif}
+h1,h2,h3,h4{font-family:"Plus Jakarta Sans","IBM Plex Sans Thai",sans-serif;line-height:1.15;margin:0 0 .5em;color:var(--navy)}
+html[lang=th] :is(h1,h2,h3,h4){font-family:"IBM Plex Sans Thai",sans-serif;line-height:1.35}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:800;letter-spacing:-.015em}
+h2{font-size:clamp(25px,3.2vw,36px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 1em}
+a{color:var(--g)}
+img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:2px solid var(--g);background:var(--g);color:#fff;font:600 15px/1.2 Inter,"IBM Plex Sans Thai",sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{background:var(--g7)}
+.btn.o{background:#fff;color:var(--g)}.btn.o:hover{background:var(--g1)}
+.btn.w{background:#fff;color:var(--g);border-color:#fff}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--pea);outline-offset:2px}
+.mut{color:var(--mut)}.small{font-size:14px}.tiny{font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:var(--g1);color:var(--g);font-size:13px;font-weight:600}
+.chip.pea{background:#e9ebfb;color:var(--pea)}.chip.warn{background:#f6eedc;color:#7a5a12}.chip.grey{background:#eef0ee;color:#4a544d}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.soft{background:var(--g0);border:0}
+section.band{padding:64px 0}
+.alt{background:var(--g0)}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.ic{width:44px;height:44px;border-radius:12px;background:var(--g1);display:grid;place-items:center;color:var(--g);margin-bottom:12px}
+.ic svg{width:24px;height:24px}
+.lead{font-size:18px;color:#34413a;max-width:640px}
+.crumb{font-size:14px;color:var(--mut);padding:18px 0 4px}
+.crumb a{text-decoration:none}
+.pagehead{padding:8px 0 28px}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.callout{display:flex;gap:12px;background:#fff8e8;border:1px solid #f0dfb5;border-radius:12px;padding:14px 16px;font-size:14px;color:#4d3d12}
+.callout b{color:#3d2f08}
+.ev{font-size:12.5px;color:var(--g);background:var(--g1);border-radius:6px;padding:2px 8px;display:inline-block;margin-top:8px}
+
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:18px;height:68px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--g);font:800 23px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:.04em}
+.logo small{display:block;font:600 10.5px/1.2 Inter,"IBM Plex Sans Thai",sans-serif;letter-spacing:0;color:var(--mut)}
+nav.main{display:flex;gap:2px;flex:1;margin-left:8px}
+nav.main a{padding:8px 11px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px;white-space:nowrap}
+nav.main a:hover,nav.main a.on{background:var(--g1);color:var(--g)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;padding:6px 11px;border-radius:999px;font-size:13px;font-weight:700;color:var(--mut);cursor:pointer;min-height:34px}
+.lang button.on{background:var(--g);color:#fff}
+.iconbtn{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);color:var(--g);text-decoration:none;background:#fff;cursor:pointer;position:relative;flex:none}
+.iconbtn .badge{position:absolute;top:-4px;right:-4px;background:var(--pea);color:#fff;border-radius:999px;font-size:11px;font-weight:700;padding:1px 6px}
+.burger{display:none}
+#mnav{display:none;border-top:1px solid var(--line);padding:8px 22px 14px;background:#fff}
+#mnav a{display:block;padding:11px 4px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
+#mnav.open{display:block}
+@media(max-width:1180px){nav.main{display:none}.burger{display:grid}.hd .spacer{flex:1}.hd .hide-m{display:none}}
+
+.hero{background:linear-gradient(180deg,var(--g0),#fff);padding:44px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:center}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 20px}
+.ticks{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);padding:0;margin:0;list-style:none}
+.ticks li::before{content:"✓";color:var(--g);font-weight:700;margin-right:6px}
+.heroimg img{border-radius:20px;width:100%;aspect-ratio:16/10;object-fit:cover;box-shadow:0 26px 50px -28px rgba(21,35,63,.5)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+@media(max-width:860px){.demo{grid-template-columns:1fr}}
+.lid{position:relative;height:180px;border-radius:16px;background:linear-gradient(160deg,#d4ae86,#b98d62);overflow:hidden}
+.lid .strap{position:absolute;left:38%;top:0;bottom:0;width:26%;background:#a9ad85 url(img/band.jpg) center/cover}
+.lid .sense{position:absolute;left:47%;top:22%;width:8%;height:56%;border-radius:4px;transition:background .4s;box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}
+.state{display:flex;align-items:center;gap:12px;margin:16px 0 4px}
+.state b{font-size:19px;color:var(--navy)}
+.sw{width:16px;height:26px;border-radius:5px;flex:none}
+input[type=range]{width:100%;accent-color:var(--g);height:32px}
+.keyrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.key{border-radius:12px;padding:12px;background:#fff;border:1px solid var(--line);font-size:14px;line-height:1.4}
+.key i{display:block;height:10px;border-radius:4px;margin-bottom:8px}
+@media(max-width:560px){.keyrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.torn{background:repeating-linear-gradient(90deg,#888 0 6px,transparent 6px 10px)!important}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.stats b{display:block;font:800 clamp(34px,4.6vw,48px)/1 "Plus Jakarta Sans",sans-serif;color:#fff;margin-bottom:8px}
+.stats span{font-size:15px;color:#d5e5da}
+@media(max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.green{background:var(--g);color:#fff}.green h2{color:#fff}
+
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+@media(max-width:860px){.calc{grid-template-columns:1fr}}
+.out{background:var(--navy);color:#fff;border-radius:20px;padding:26px}
+.out .big{font:800 44px/1 "Plus Jakarta Sans",sans-serif;margin:6px 0 12px}
+.out .row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,.15);font-size:15px}
+label.f,span.f{display:block;font-weight:600;font-size:14px;margin:0 0 6px;color:var(--navy)}
+.req::after{content:" *";color:var(--red)}
+.inp{width:100%;min-height:46px;border:1px solid #bfcdc3;border-radius:10px;padding:10px 12px;font-size:16px;background:#fff;color:var(--ink)}
+textarea.inp{min-height:86px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+@media(max-width:560px){.fr{grid-template-columns:1fr}}
+.fld{margin-bottom:16px}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;align-items:center;gap:8px;border:1.5px solid #bfcdc3;border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer;font-size:15px}
+.checks input,.consent input{width:18px;height:18px;accent-color:var(--g);flex:none}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:10px 0;line-height:1.5}
+.consent input{margin-top:3px}
+
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:36px 1fr;gap:12px;padding:10px 0}
+.steps li::before{counter-increment:s;content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--g1);color:var(--g);display:grid;place-items:center;font-weight:700}
+.steps b{color:var(--navy)}
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;counter-reset:s}
+.flow div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px}
+.flow div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;font-size:13px;margin-bottom:8px}
+.flow b{display:block;color:var(--navy);font-size:15px;margin-bottom:2px}
+@media(max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.cta{background:var(--navy);color:#fff;border-radius:22px;padding:40px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.cta h2{color:#fff;margin:0}
+
+.pd{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;padding-bottom:40px}
+@media(max-width:900px){.pd{grid-template-columns:1fr}}
+.gal .main{border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.thumbs button{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;cursor:pointer;background:none;aspect-ratio:4/3}
+.thumbs button.on{border-color:var(--g)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.price{font:800 40px/1 "Plus Jakarta Sans",sans-serif;color:var(--navy)}
+.price small{font:600 15px Inter,"IBM Plex Sans Thai",sans-serif;color:var(--mut)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.opt{border:1.5px solid #bfcdc3;background:#fff;border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:600;font-size:14px;min-height:44px;color:var(--ink)}
+.opt.on{border-color:var(--g);background:var(--g1);color:var(--g)}
+table.t{width:100%;border-collapse:collapse;font-size:15px}
+table.t th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.t td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.spec td:first-child{color:var(--mut);width:40%}
+.scroll{overflow-x:auto}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600;color:var(--navy)}
+details p{margin:10px 0 0;color:var(--mut)}
+
+.two{display:grid;grid-template-columns:1.35fr 1fr;gap:30px;padding-bottom:56px;align-items:start}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+.stepper{display:flex;gap:8px;margin:0 0 24px}
+.stepper div{flex:1;padding:10px 0 0;border-top:4px solid var(--line);font-size:14px;font-weight:600;color:var(--mut)}
+.stepper div.on{border-color:var(--g);color:var(--g)}
+.sum .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;font-size:15px}
+.sum .tot{border-top:1px solid var(--line);margin-top:6px;padding-top:14px;font-weight:700;font-size:18px;color:var(--navy)}
+.okp{text-align:center;padding:36px 16px}
+.okp .tick{width:62px;height:62px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;margin:0 auto 14px;font-size:30px}
+.radio{display:grid;gap:10px}
+.radio label{display:flex;gap:12px;align-items:flex-start;border:1.5px solid #bfcdc3;border-radius:12px;padding:13px;cursor:pointer}
+.radio input{accent-color:var(--g);width:18px;height:18px;margin-top:3px;flex:none}
+.radio label:has(input:checked){border-color:var(--g);background:var(--g0)}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tier.hl{border:2px solid var(--g)}
+.tier ul{padding-left:18px;margin:10px 0 16px;font-size:15px}
+@media(max-width:860px){.tiers{grid-template-columns:1fr}}
+
+.dash{display:grid;grid-template-columns:220px 1fr;gap:28px;padding:20px 0 56px}
+@media(max-width:900px){.dash{grid-template-columns:1fr}.side{display:flex;overflow-x:auto;gap:4px}}
+.side button{display:flex;width:100%;gap:10px;align-items:center;padding:11px 14px;border-radius:10px;border:0;background:none;color:var(--ink);font-weight:500;white-space:nowrap;cursor:pointer;text-align:left}
+.side button.on{background:var(--g1);color:var(--g);font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-bottom:20px}
+.kpi b{display:block;font:800 28px/1.15 "Plus Jakarta Sans",sans-serif;color:var(--navy);margin:4px 0}
+.gauge{height:10px;background:var(--g1);border-radius:5px;overflow:hidden;margin:10px 0 6px}
+.gauge i{display:block;height:100%;background:var(--g)}
+.pane{display:none}.pane.on{display:block}
+
+.vwrap{display:grid;grid-template-columns:1fr 400px 1fr;gap:28px;padding:30px 0 56px;align-items:start}
+@media(max-width:1100px){.vwrap{grid-template-columns:1fr}.vnote{display:none}}
+.phone{width:min(100%,390px);margin:0 auto;border:10px solid #111;border-radius:42px;overflow:hidden;background:#fff;box-shadow:0 28px 56px -24px rgba(0,0,0,.5)}
+.ph-top{background:var(--g);color:#fff;padding:20px 18px 16px}
+.ph-body{padding:16px 16px 24px;max-height:760px;overflow-y:auto}
+.vbadge{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.13);border-radius:14px;padding:12px;margin-top:12px}
+.vbadge .tick{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--g);display:grid;place-items:center;font-weight:800;flex:none}
+.colors{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 12px}
+.colors button{border:2px solid var(--line);border-radius:12px;background:#fff;padding:8px 2px;font-size:12px;font-weight:600;cursor:pointer;min-height:72px;color:var(--ink);line-height:1.25}
+.colors button.on{border-color:var(--navy);background:var(--g0)}
+.colors i{display:block;width:22px;height:26px;border-radius:4px;margin:0 auto 6px}
+.res{border-radius:12px;padding:13px;margin-bottom:14px;font-size:14px}
+.tl{list-style:none;padding:0;margin:0 0 12px;font-size:14px}
+.tl li{display:grid;grid-template-columns:18px 1fr;gap:10px;padding:7px 0}
+.tl li::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--g);margin-top:6px;box-shadow:0 0 0 4px var(--g1)}
+.stars{display:flex;gap:6px;margin:6px 0 10px}
+.stars button{flex:1;min-height:40px;border:1.5px solid var(--line);background:#fff;border-radius:10px;font-weight:700;cursor:pointer;color:var(--ink)}
+.stars button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.vnote .card{margin-bottom:14px;font-size:14px;color:var(--mut)}
+.vnote b{color:var(--navy)}
+
+.shoplist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.legal h3{margin-top:26px}
+.legal p,.legal li{color:#34413a;font-size:15.5px}
+
+footer{background:#0f1a2f;color:#b9c3d6;padding:44px 0 26px;font-size:14px}
+footer .cols{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:24px}
+footer h4{color:#fff;font-size:14px}
+footer a{color:#b9c3d6;text-decoration:none;display:block;padding:3px 0}
+footer .legalrow{border-top:1px solid #26324b;margin-top:26px;padding-top:16px;font-size:12.5px;color:#8b96ad;display:flex;flex-wrap:wrap;gap:6px 22px}
+@media(max-width:760px){footer .cols{grid-template-columns:1fr 1fr}}
+
+#cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:760px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 20px 50px -12px rgba(0,0,0,.35);display:none}
+#cookie.on{display:block}
+#cookie .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+#cprefs{display:none;margin-top:10px}
+#cprefs.on{display:block}
+#cprefs label{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:14px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;transition:transform .3s;z-index:70;max-width:90vw}
+#toast.on{transform:translate(-50%,0)}
+.view{display:none}.view.on{display:block}
+.hidden{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="lotus" viewBox="0 0 40 40"><path d="M20 6c4 4 6 9 6 14s-2 9-6 12c-4-3-6-7-6-12s2-10 6-14z" fill="currentColor"/><path d="M7 15c5 0 9 3 11 8 1 3 1 6 2 9-6-1-11-4-13-9-1-3-1-5 0-8zM33 15c-5 0-9 3-11 8-1 3-1 6-2 9 6-1 11-4 13-9 1-3 1-5 0-8z" fill="currentColor" opacity=".7"/></symbol>
+ <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="cart" viewBox="0 0 24 24"><path d="M3 4h2l2.5 11h11L21 7H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="19.5" r="1.5" fill="currentColor"/><circle cx="17" cy="19.5" r="1.5" fill="currentColor"/></symbol>
+ <symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+ <symbol id="home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l4 3v3h-8z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="2" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18" r="2" fill="#fff" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15M5 19l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+ <symbol id="qr" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<header>
+ <div class="wrap hd">
+  <a class="logo" href="#home" aria-label="IRIS home"><svg width="34" height="34"><use href="#lotus"/></svg><span>IRIS<small th="บรรจุภัณฑ์อัจฉริยะจากใบบัว">Smart lotus packaging</small></span></a>
+  <nav class="main" aria-label="Main">
+   <a href="#product" data-nav="product" th="สินค้า">Seal Band</a>
+   <a href="#science" data-nav="science" th="วิธีทำงาน">How it works</a>
+   <a href="#farmers" data-nav="farmers" th="เกษตรกร">Farmers</a>
+   <a href="#pricing" data-nav="pricing" th="ราคา">Pricing</a>
+   <a href="#where" data-nav="where" th="ร้านค้า">Shops</a>
+   <a href="#verify" data-nav="verify" th="ตรวจสอบซีล">Check a seal</a>
+  </nav>
+  <span class="spacer"></span>
+  <div class="lang" role="group" aria-label="Language / ภาษา"><button id="en" class="on" aria-pressed="true">EN</button><button id="th" aria-pressed="false">ไทย</button></div>
+  <a class="btn sm hide-m" href="#samples" th="ขอตัวอย่างฟรี">Free samples</a>
+  <a class="iconbtn" href="#order" aria-label="Cart"><svg width="20" height="20"><use href="#cart"/></svg><span class="badge" id="cartBadge">1</span></a>
+  <a class="iconbtn" href="#account" aria-label="Business account"><svg width="20" height="20"><use href="#user"/></svg></a>
+  <button class="iconbtn burger" id="burger" aria-label="Menu" aria-expanded="false"><svg width="20" height="20"><use href="#menu"/></svg></button>
+ </div>
+ <nav id="mnav" aria-label="Mobile">
+  <a href="#product" th="สินค้า">Seal Band</a><a href="#science" th="วิธีทำงานและความปลอดภัย">How it works &amp; safety</a><a href="#farmers" th="เกษตรกรและความยั่งยืน">Farmers &amp; impact</a><a href="#pricing" th="ราคา">Pricing</a><a href="#where" th="ร้านที่ใช้ IRIS">Where to find</a><a href="#verify" th="ตรวจสอบซีล">Check a seal</a><a href="#samples" th="ขอตัวอย่างฟรี">Free samples</a><a href="#help" th="ช่วยเหลือ">Help</a>
+ </nav>
+</header>
+
+<main id="main">
+<!-- ============ HOME ============ -->
+<div class="view" data-view="home">
+ <section class="hero"><div class="wrap">
+  <div>
+   <span class="chip pea" th="ซีลกันแกะ + แถบเตือนความสด ในชิ้นเดียว">Tamper seal + freshness strip in one</span>
+   <h1 style="margin-top:14px" th="ปิดทุกออเดอร์ ให้ลูกค้าเห็นว่ายังสด">Seal every delivery. Show it's still fresh.</h1>
+   <p class="lead" th="แถบซีลจากใบบัว ไม่มีพลาสติก มีแถบอัญชันที่เปลี่ยนสีเมื่ออาหารเริ่มเสีย และ QR ที่บอกฟาร์มต้นทางกับผลแล็บของล็อตนั้น ใช้กับกล่องเดิมของร้านได้ทันที">A plastic-free lotus-leaf seal band with a butterfly pea strip that changes colour when food starts to spoil, and a QR that shows the source farm and lab results for that batch. Works on the boxes you already use.</p>
+   <div class="ctas"><a class="btn" href="#samples" th="ขอตัวอย่างฟรี 200 ชิ้น">Get 200 free samples</a><a class="btn o" href="#pricing" th="ดูราคา 0.91 บาท/ชิ้น">See pricing: 0.91 THB/band</a></div>
+   <ul class="ticks"><li th="ไม่มีพลาสติก">Plastic-free</li><li th="ไม่สัมผัสอาหาร">Never touches food</li><li th="ตรวจแล็บทุกล็อต">Lab-tested every lot</li><li th="คาดได้ใน 3 วินาที">3-second wrap</li></ul>
+  </div>
+  <div class="heroimg"><img src="img/hero.jpg" alt="Seal bands wrapped around a kraft takeaway box and a salad bowl"></div>
+ </div></section>
+
+ <section class="band" style="padding-top:20px"><div class="wrap">
+  <div class="grid g4">
+   <a class="card" href="#samples" style="text-decoration:none;color:inherit"><div class="ic"><svg><use href="#home"/></svg></div><h3 th="ฉันเป็นร้านอาหาร">I run a restaurant or kitchen</h3><p class="mut small" style="margin:0" th="ทดลองฟรี 1 สัปดาห์ แล้วเลือกแผนรายเดือน">Try free for a week, then pick a monthly plan.</p></a>
+   <a class="card" href="#pricing" style="text-decoration:none;color:inherit"><div class="ic"><svg><use href="#truck"/></svg></div><h3 th="ฉันเป็นผู้ค้าส่งบรรจุภัณฑ์">I sell packaging wholesale</h3><p class="mut small" style="margin:0" th="ราคาตัวแทนจำหน่ายและขายพร้อมกล่อง">Reseller pricing and box-plus-band bundles.</p></a>
+   <a class="card" href="#verify" style="text-decoration:none;color:inherit"><div class="ic"><svg><use href="#qr"/></svg></div><h3 th="ฉันได้รับอาหารที่มีซีลนี้">I got food with this seal</h3><p class="mut small" style="margin:0" th="เช็กสีแถบ ดูที่มา และแจ้งปัญหา">Check the colour, see the origin, report a problem.</p></a>
+   <a class="card" href="#where" style="text-decoration:none;color:inherit"><div class="ic"><svg><use href="#pin"/></svg></div><h3 th="ฉันอยากหาร้านที่ใช้ซีลนี้">I want shops that use it</h3><p class="mut small" style="margin:0" th="ค้นหาร้านที่ใช้ IRIS ใกล้คุณ">Find IRIS-sealed shops near you.</p></a>
+  </div>
+ </div></section>
+
+ <section class="band alt" id="how"><div class="wrap demo">
+  <div>
+   <h2 th="อ่านสีแถบได้ในพริบตา">Read the strip at a glance</h2>
+   <p class="mut" th="สีจากดอกอัญชันเปลี่ยนตามค่า pH ของก๊าซที่อาหารปล่อยออกมาเมื่อเริ่มเสีย ลองเลื่อนเพื่อดูการเปลี่ยนสี">Butterfly pea colour shifts with the pH of gases food releases as it spoils. Drag the slider to see it change.</p>
+   <div class="keyrow" id="keyrow"></div>
+   <p class="note" th="72% ของผู้ตอบแบบสำรวจเห็นด้วยว่าการเปลี่ยนสีช่วยตัดสินความสดได้ และ 67% บอกว่ามีประโยชน์กว่าวันที่ที่พิมพ์ไว้อย่างเดียว">72% of survey respondents agreed a colour shift helps them judge freshness, and 67% said it is more helpful than a printed date alone.</p>
+  </div>
+  <div class="card">
+   <div class="lid"><div class="strap"></div><div class="sense" id="sense"></div></div>
+   <div class="state"><span class="sw" id="sdot"></span><b id="slabel" aria-live="polite"></b></div>
+   <label class="f" for="hrs"><span th="ชั่วโมงหลังแพ็ก ที่อุณหภูมิ 35°C">Hours after packing at 35°C</span>: <span id="hv">0</span></label>
+   <input type="range" id="hrs" min="0" max="8" step="0.5" value="0">
+   <p class="note" style="margin:0" th="ภาพจำลองเพื่ออธิบายเท่านั้น เวลาจริงขึ้นกับชนิดอาหารและอุณหภูมิ">Illustration only. Real timing depends on the food and temperature.</p>
+  </div>
+ </div></section>
+
+ <section class="band green"><div class="wrap">
+  <h2 th="ออกแบบจากคำตอบของคนไทย 465 คน">Built from 465 Thai survey answers</h2>
+  <p style="color:#d5e5da;max-width:680px" th="เราถามผู้บริโภค 404 คนและผู้ประกอบการอาหาร 61 ราย ก่อนออกแบบสินค้าและเว็บไซต์นี้">We asked 404 consumers and 61 food businesses before designing the product and this website.</p>
+  <div class="stats" style="margin-top:24px">
+   <div><b>55%</b><span th="เคยได้รับอาหารเดลิเวอรีที่เสีย ใน 3 เดือนที่ผ่านมา">received spoiled delivery food in the last 3 months</span></div>
+   <div><b>76%</b><span th="ให้ความสำคัญกับการตรวจคุณภาพก่อนส่ง">value strict pre-shipment quality checks</span></div>
+   <div><b>69%</b><span th="เชื่อถือมากขึ้นเมื่อ QR พาไปดูผลแล็บของล็อต">trust more when a QR shows batch lab results</span></div>
+   <div><b>64%</b><span th="จะซื้อ ถ้าร้านประจำใช้บรรจุภัณฑ์นี้">would buy if their usual shop used it</span></div>
+  </div>
+  <p class="tiny" style="color:#a9c4b2;margin-top:20px" th="แบบสำรวจ IRIS ปี 2026, n = 465, ร้อยละที่ตอบ 'เห็นด้วย' หรือ 'เห็นด้วยอย่างยิ่ง'">IRIS survey 2026, n = 465. Share answering agree or strongly agree.</p>
+ </div></section>
+
+ <section class="band"><div class="wrap calc">
+  <div>
+   <h2 th="ไม่ถึง 1 บาทต่อออเดอร์">Under 1 baht per order</h2>
+   <p class="mut" th="ราคาเป็นข้อกังวลอันดับหนึ่งในแบบสำรวจ (53%) จึงให้คุณคำนวณต้นทุนจริงของร้านได้เอง">Price was the top concern in our survey (53%), so work out your real cost here.</p>
+   <div class="fr"><div><label class="f" for="opd" th="ออเดอร์เดลิเวอรีต่อวัน">Delivery orders per day</label><input class="inp" id="opd" type="number" min="1" value="300" inputmode="numeric"></div>
+   <div><label class="f" for="aov" th="ยอดเฉลี่ยต่อออเดอร์ (บาท)">Average order (THB)</label><input class="inp" id="aov" type="number" min="1" value="120" inputmode="numeric"></div></div>
+  </div>
+  <div class="out" aria-live="polite">
+   <span th="ค่าซีลต่อเดือน รวม VAT">Seal Band cost per month, incl. VAT</span>
+   <div class="big" id="cMonth"></div>
+   <div class="row"><span th="จำนวนซีลต่อเดือน">Bands per month</span><b id="cBands"></b></div>
+   <div class="row"><span th="ต้นทุนต่อออเดอร์ รวม VAT">Cost per order, incl. VAT</span><b id="cPer"></b></div>
+   <div class="row"><span th="สัดส่วนต่อยอดขาย">Share of order value</span><b id="cShare"></b></div>
+   <div class="row" style="border:0;color:#cfd8ea"><span th="ผู้บริโภคส่วนใหญ่ยินดีจ่ายเพิ่มต่อแพ็ก">Most diners would pay extra per pack</span><b>1–2 THB</b></div>
+  </div>
+ </div></section>
+
+ <section class="band alt"><div class="wrap">
+  <h2 th="จากฟาร์มถึงกล่อง ตรวจสอบได้ทุกขั้น">Farm to box, checkable at every step</h2>
+  <div class="flow" style="margin-top:22px">
+   <div><b th="ฟาร์ม GAP">GAP farm</b><span class="mut" th="ใบบัวจากบ่อเพาะเลี้ยง">Cultivated pond leaves</span></div>
+   <div><b th="ทำกระดาษใบบัว">Leaf paper</b><span class="mut" th="อัดเป็นแถบ ไม่เคลือบพลาสติก">Pressed, no plastic coating</span></div>
+   <div><b th="ใส่สีอัญชัน">Pea dye</b><span class="mut" th="ทดสอบความไวต่อสี">Colour sensitivity tested</span></div>
+   <div><b th="ตรวจแล็บล็อต">Lot lab test</b><span class="mut" th="โลหะหนัก การแพร่ของสี">Heavy metals, dye migration</span></div>
+   <div><b th="ร้านคาดซีล">Kitchen seals</b><span class="mut" th="บันทึกเวลาแพ็ก">Packing time recorded</span></div>
+   <div><b th="ลูกค้าสแกน">Diner scans</b><span class="mut" th="เห็นสี ที่มา ผลแล็บ">Sees colour, origin, results</span></div>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn o" href="#science" th="ดูขั้นตอนความปลอดภัย">See our safety process</a><a class="btn o" href="#verify" th="ลองหน้าที่ลูกค้าเห็นหลังสแกน">Try the diner scan page</a></div>
+ </div></section>
+
+ <section class="band"><div class="wrap"><div class="cta">
+  <div><h2 th="ทดลองใช้ฟรีหนึ่งสัปดาห์">Try it free for a week</h2><p style="color:#c7d0e0;margin:8px 0 0" th="เราวัดฝากล่องของคุณ ส่งซีล 200 ชิ้น พร้อมโปสเตอร์คู่มือสีภาษาไทย อังกฤษ และเมียนมา">We check your lids and send 200 bands with a colour-key poster in Thai, English and Burmese.</p></div>
+  <a class="btn w" href="#samples" th="ขอตัวอย่างฟรี">Request free samples</a>
+ </div></div></section>
+</div>
+
+<!-- ============ PRODUCT ============ -->
+<div class="view" data-view="product"><div class="wrap">
+ <div class="crumb"><a href="#home" th="หน้าแรก">Home</a> / Seal Band</div>
+ <div class="pd">
+  <div class="gal">
+   <img class="main" id="gmain" src="img/band.jpg" alt="Seal Band on a kraft box">
+   <div class="thumbs">
+    <button class="on" data-src="img/band.jpg" aria-label="Band close-up"><img src="img/band.jpg" alt=""></button>
+    <button data-src="img/bowl.jpg" aria-label="Band on a bowl"><img src="img/bowl.jpg" alt=""></button>
+    <button data-src="img/hero.jpg" aria-label="Band on box and bowl"><img src="img/hero.jpg" alt=""></button>
+   </div>
+   <div class="card soft" style="margin-top:18px">
+    <h3 th="ส่วนประกอบของซีล">What's on one band</h3>
+    <svg viewBox="0 0 560 150" style="width:100%;height:auto" role="img" aria-label="Band diagram: batch QR, pH sensor zone, 3-colour key">
+     <rect x="20" y="40" width="520" height="56" rx="8" fill="#a9ad85"/>
+     <rect x="60" y="50" width="44" height="36" rx="3" fill="#fff"/><path d="M66 56h10v10H66zM88 56h10v10H88zM66 72h10v10H66zM88 74h6v6h-6z" fill="#15233f"/>
+     <rect x="250" y="44" width="34" height="48" rx="4" fill="#2f3fb5"/>
+     <rect x="380" y="52" width="16" height="12" rx="2" fill="#2f3fb5"/><rect x="400" y="52" width="16" height="12" rx="2" fill="#6b3fa0"/><rect x="420" y="52" width="16" height="12" rx="2" fill="#9bb23a"/>
+     <path d="M82 96v26M267 96v26M408 96v26" stroke="#15233f" stroke-width="1.5"/>
+     <g font-size="14" fill="#15233f" font-family="Inter,'IBM Plex Sans Thai',sans-serif" text-anchor="middle"><text x="82" y="140" class="svgt" data-en="Batch QR" data-th="QR ล็อต">Batch QR</text><text x="267" y="140" class="svgt" data-en="Sensor zone" data-th="แถบเซนเซอร์">Sensor zone</text><text x="408" y="140" class="svgt" data-en="Colour key" data-th="คู่มือสี">Colour key</text></g>
+    </svg>
+   </div>
+  </div>
+  <div>
+   <span class="chip" th="พร้อมส่ง ภายใน 3 วันทำการ (กรุงเทพฯ และปริมณฑล)">In stock · ships in 3 working days (Bangkok area)</span>
+   <h1 style="font-size:clamp(28px,3.6vw,40px);margin-top:12px">Lotus-Pea Smart Seal Band</h1>
+   <p class="mut" th="ซีลกันแกะและแถบเตือนความสดในชิ้นเดียว สำหรับกล่อง ชาม และถาดอาหารเดลิเวอรี">Tamper seal and freshness strip in one, for delivery boxes, bowls and trays.</p>
+   <div class="price">0.97 <small th="บาท/ชิ้น รวม VAT 7% (0.91 ก่อน VAT)">THB/band incl. 7% VAT (0.91 before VAT)</small></div>
+   <p class="tiny mut" style="margin-top:6px" th="ขั้นต่ำ 5,000 ชิ้น · กล่องทึบแสงกันชื้น กล่องละ 1,000 ชิ้น">Minimum 5,000 bands · light-proof, moisture-safe cartons of 1,000.</p>
+   <label class="f" style="margin-top:16px" th="ขนาด">Size</label>
+   <div class="opts" data-group="size"><button class="opt on" data-v="std" th="มาตรฐาน 30 ซม. · กล่องและชาม">Standard 30 cm · boxes &amp; bowls</button><button class="opt" data-v="long" th="ยาว 42 ซม. · ถาดใหญ่">Long 42 cm · large trays</button></div>
+   <label class="f" th="งานพิมพ์">Print</label>
+   <div class="opts" data-group="print"><button class="opt on" data-v="std" th="ลาย IRIS มาตรฐาน">IRIS standard</button><button class="opt" data-v="logo" th="โลโก้ร้านคุณ +0.12 บาท">Your logo +0.12 THB</button></div>
+   <label class="f" for="pq" th="จำนวน (ชิ้น)">Quantity (bands)</label>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:20px">
+    <select class="inp" id="pq" style="max-width:200px"><option value="5000">5,000</option><option value="10000">10,000</option><option value="25000" selected>25,000</option><option value="50000">50,000</option><option value="100000">100,000</option></select>
+    <button class="btn" id="addCart" th="ใส่ตะกร้า">Add to cart</button>
+    <a class="btn o" href="#samples" th="ขอตัวอย่างฟรี">Free samples</a>
+   </div>
+   <div class="callout"><span>ⓘ</span><span th="<b>แถบสีเป็นตัวช่วยตัดสินใจ ไม่ใช่การรับรองความปลอดภัยของอาหาร</b> ร้านยังต้องปฏิบัติตามหลักสุขอนามัยอาหารตามปกติ"><b>The strip is a guide, not a food-safety guarantee.</b> Shops still follow normal food hygiene practice.</span></div>
+   <table class="t spec" style="margin-top:18px">
+    <tr><td th="วัสดุ">Material</td><td th="กระดาษใบบัวจากฟาร์ม GAP กาวแป้งพืช ไม่มีพลาสติก">GAP lotus-leaf paper, plant-starch adhesive, no plastic</td></tr>
+    <tr><td th="เซนเซอร์">Sensor</td><td th="แอนโทไซยานินจากดอกอัญชัน เปลี่ยนสีตามค่า pH">Butterfly pea anthocyanin, pH-responsive</td></tr>
+    <tr><td th="การสัมผัสอาหาร">Food contact</td><td th="ไม่สัมผัส คาดด้านนอกภาชนะเท่านั้น">None. Wraps the outside of the container only</td></tr>
+    <tr><td th="เวลาคาดซีล">Time to apply</td><td th="ไม่ถึง 3 วินาที">Under 3 seconds</td></tr>
+    <tr><td th="การตรวจทุกล็อต">Tested every lot</td><td th="ตะกั่ว แคดเมียม สารหนู การแพร่ของสี ความไวของเซนเซอร์">Lead, cadmium, arsenic, dye migration, sensor response</td></tr>
+    <tr><td th="การเก็บรักษา">Storage</td><td th="เก็บในกล่องทึบแสง ที่แห้ง ไม่เกิน 30°C ใช้ภายใน 6 เดือน">In the light-proof carton, dry, under 30°C, use within 6 months</td></tr>
+    <tr><td th="หลังใช้งาน">After use</td><td th="ทิ้งรวมขยะอินทรีย์ได้ (อยู่ระหว่างทดสอบการย่อยสลายเพื่อขอรับรอง)">Food-waste bin (compostability certification testing in progress)</td></tr>
+   </table>
+   <p class="note" th="สเปกต้นแบบ จะยืนยันหลังผลทดสอบแล็บ">Prototype specification, to be confirmed by lab testing.</p>
+   <details><summary th="แถบจะซีดเมื่อโดนแสงในครัวไหม">Will the strip fade under kitchen lights?</summary><p th="ซีลส่งในกล่องทึบแสงกันชื้น ให้เปิดกล่องเมื่อใช้ และเก็บส่วนที่เหลือในกล่องเดิม">Bands ship in light-proof, moisture-safe cartons. Open a carton when needed and keep the rest boxed.</p></details>
+   <details><summary th="ถ้าแถบเป็นสีเขียวเหลือง ร้านต้องทำอย่างไร">What happens if a strip turns green-yellow?</summary><p th="ลูกค้าที่สแกนจะเห็นคำแนะนำไม่ให้รับประทาน และกดแจ้งร้านได้ ร้านเห็นการแจ้งในบัญชีธุรกิจพร้อมสาขาและเวลาแพ็ก">Diners who scan are told not to eat it and can report it. You see the report in your business account with the branch and packing time.</p></details>
+   <details><summary th="ใช้กับภาชนะแบบไหนได้บ้าง">Which containers does it fit?</summary><p th="กล่องกระดาษ ชาม กล่องฝาพับ และถาด เราตรวจขนาดฝาให้ฟรีก่อนสั่ง">Kraft boxes, bowls, clamshells and trays. We check your lid sizes free before you order.</p></details>
+   <details><summary th="มีข้อมูลภาษาไทยบนซีลไหม">Is the band labelled in Thai?</summary><p th="มี คู่มือสีบนซีลพิมพ์ภาษาไทยและอังกฤษ และหน้า QR แสดงภาษาตามเครื่องของลูกค้า">Yes. The colour key is printed in Thai and English, and the QR page follows the diner's phone language.</p></details>
+  </div>
+ </div>
+</div></div>
+
+<!-- ============ SCIENCE ============ -->
+<div class="view" data-view="science"><div class="wrap">
+ <div class="crumb"><a href="#home" th="หน้าแรก">Home</a> / <span th="วิธีทำงานและความปลอดภัย">How it works &amp; safety</span></div>
+ <div class="pagehead"><h1 th="ทำงานอย่างไร และเราตรวจอะไรบ้าง">How it works, and what we test</h1><p class="lead" th="71% ของผู้ประกอบการที่ตอบแบบสำรวจสงสัยว่าแถบสีทำงานได้จริงไหม หน้านี้จึงอธิบายทุกขั้นตอนแบบตรงไปตรงมา">71% of food businesses in our survey doubted the colour strip works reliably, so this page explains every step plainly.</p></div>
+ <div class="grid g2" style="margin-bottom:40px">
+  <div class="card"><h3 th="หลักการ">The principle</h3><p class="mut" th="สีแอนโทไซยานินจากดอกอัญชันเป็นสีน้ำเงินในสภาพเป็นกลาง เมื่ออาหารประเภทโปรตีนเริ่มเสีย จะปล่อยก๊าซที่เป็นด่าง (เช่น แอมโมเนียและเอมีน) ทำให้สีเปลี่ยนเป็นเขียวอมเหลือง ช่องระบายบนฝาทำให้ก๊าซสัมผัสแถบได้โดยแถบไม่ต้องสัมผัสอาหาร">Butterfly pea anthocyanin is blue at neutral pH. As protein foods spoil they release alkaline gases such as ammonia and amines, which shift the colour toward green-yellow. Vented lids let the gas reach the strip without the strip touching food.</p>
+   <div class="keyrow" id="keyrow2" style="margin-top:12px"></div></div>
+  <div class="card"><h3 th="ข้อจำกัดที่ควรรู้">Limits you should know</h3>
+   <ul class="mut" style="padding-left:18px;margin:0">
+    <li th="ตอบสนองดีที่สุดกับอาหารโปรตีน เช่น เนื้อสัตว์ ไก่ อาหารทะเล">Works best with protein foods: meat, chicken, seafood.</li>
+    <li th="ไม่ตรวจจับเชื้อโรคโดยตรง และไม่แทนการเก็บรักษาอาหารที่ถูกต้อง">It does not detect germs directly and does not replace correct food handling.</li>
+    <li th="ถ้าซีลขาด แปลว่าภาชนะถูกเปิด ไม่ว่าสีจะเป็นอย่างไร">A torn band means the pack was opened, whatever the colour.</li>
+    <li th="สีอาจซีดถ้าเก็บนอกกล่องทึบแสงนาน จึงมีการทดสอบความเสถียรต่อแสงและความร้อนทุกล็อต">The colour can fade if left outside the carton, so every lot is tested for light and heat stability.</li>
+   </ul></div>
+ </div>
+ <h2 th="6 ขั้นตอนตรวจคุณภาพก่อนส่ง">6 quality checks before any carton ships</h2>
+ <p class="mut" th="การตรวจคุณภาพก่อนส่งได้คะแนนสูงสุดในแบบสำรวจ (76% เห็นด้วย)">Pre-shipment screening was the highest-rated item in our survey (76% agree).</p>
+ <div class="flow" style="margin:20px 0 40px">
+  <div><b th="คัดเลือกฟาร์ม">Farm vetting</b><span class="mut" th="แบบประเมิน 37 ข้อ ใบรับรอง GAP">37-question audit, GAP certificate</span></div>
+  <div><b th="ตรวจใบบัวดิบ">Raw leaf check</b><span class="mut" th="โลหะหนักในใบบัวทุกล็อต">Heavy metals in each leaf lot</span></div>
+  <div><b th="ทดสอบความไวของสี">Sensor response</b><span class="mut" th="ทดสอบกับก๊าซมาตรฐาน">Tested against reference gas</span></div>
+  <div><b th="ทดสอบการแพร่ของสี">Dye migration</b><span class="mut" th="สีไม่ซึมออกจากแถบ">Colour stays in the strip</span></div>
+  <div><b th="ทดสอบแสงและความร้อน">Light &amp; heat</b><span class="mut" th="จำลองครัวไทย 35°C">Simulated 35°C kitchen</span></div>
+  <div><b th="ปล่อยล็อต + QR">Lot release + QR</b><span class="mut" th="ผลทั้งหมดผูกกับ QR">All results linked to the QR</span></div>
+ </div>
+ <div class="grid g2" style="margin-bottom:56px">
+  <div class="card"><h3 th="ผลแล็บล่าสุด (ตัวอย่าง)">Latest lot results (sample)</h3>
+   <div class="scroll"><table class="t"><thead><tr><th th="รายการทดสอบ">Test</th><th th="ผล">Result</th><th th="เกณฑ์">Limit</th><th></th></tr></thead><tbody id="labRows"></tbody></table></div>
+   <p class="note" th="ค่าตัวอย่างสำหรับต้นแบบ เกณฑ์อ้างอิงจะยืนยันกับห้องแล็บที่ได้รับการรับรอง ISO/IEC 17025">Sample values for the prototype. Limits to be confirmed with an ISO/IEC 17025 accredited lab.</p></div>
+  <div class="card"><h3 th="สิ่งที่เราจะไม่อ้าง">What we will not claim</h3>
+   <ul class="mut" style="padding-left:18px;margin:0 0 12px">
+    <li th="ไม่อ้างว่าทำให้อาหารปลอดภัยหรือยืดอายุอาหาร">We don't claim it makes food safe or extends shelf life.</li>
+    <li th="ไม่ใช้ตรารับรองใดจนกว่าจะได้รับจริง">We show no certification mark until it is actually granted.</li>
+    <li th="ไม่ใช้คำว่าย่อยสลายได้ 100% จนกว่าผลทดสอบจะยืนยัน">We don't say "100% compostable" until testing confirms it.</li>
+   </ul>
+   <p class="small mut" style="margin:0" th="การโฆษณาเป็นไปตาม พ.ร.บ.คุ้มครองผู้บริโภค ที่ห้ามข้อความเกินจริงหรือทำให้เข้าใจผิด">Our claims follow the Thai Consumer Protection Act, which bans false or misleading advertising.</p></div>
+ </div>
+</div></div>
+
+<!-- ============ FARMERS ============ -->
+<div class="view" data-view="farmers"><div class="wrap">
+ <div class="crumb"><a href="#home" th="หน้าแรก">Home</a> / <span th="เกษตรกรและความยั่งยืน">Farmers &amp; impact</span></div>
+ <div class="pagehead"><h1 th="ใบบัวจากเกษตรกรไทยที่ได้มาตรฐาน GAP">Lotus leaves from GAP-certified Thai farmers</h1><p class="lead" th="ผู้ประกอบการให้คะแนนการจัดหาวัตถุดิบอย่างมีจริยธรรมสูงที่สุด (4.02 จาก 5) เราใช้ใบบัวที่เป็นผลพลอยได้จากบ่อเพาะเลี้ยง ไม่เก็บจากแหล่งธรรมชาติ">Food businesses rated ethical sourcing highest of all (4.02 of 5). We use leaves that are a by-product of cultivated ponds, never harvested from the wild.</p></div>
+ <div class="grid g3" id="farmCards" style="margin-bottom:40px"></div>
+ <div class="green" style="border-radius:22px;padding:34px;margin-bottom:40px">
+  <h2 th="แคมเปญ ซีล 1 ล้านมื้อ">Seal 1 Million Meals</h2>
+  <p style="color:#d5e5da;max-width:640px" th="ทุกซีลที่ใช้แทนสติกเกอร์พลาสติกนับรวมในแคมเปญ ร้านที่ร่วมได้ป้าย IRIS Sealed สำหรับหน้าร้านและรูปเมนูในแอปเดลิเวอรี">Every band used instead of a plastic sticker counts. Partner shops get an "IRIS Sealed" badge for their storefront and delivery-app menu photos.</p>
+  <div class="stats" style="margin-top:14px">
+   <div><b>184,600</b><span th="มื้อที่ปิดด้วย IRIS แล้ว">meals sealed so far</span></div>
+   <div><b>18%</b><span th="ของเป้าหมาย 1 ล้านมื้อ">of the 1 million goal</span></div>
+   <div><b>6</b><span th="ฟาร์มพันธมิตร">partner farms</span></div>
+   <div><b>0 g</b><span th="พลาสติกในซีล">plastic in the band</span></div>
+  </div>
+  <p class="tiny" style="color:#a9c4b2;margin-top:14px" th="ตัวเลขตัวอย่างสำหรับต้นแบบ">Sample figures for the prototype.</p>
+ </div>
+</div></div>
+
+<!-- ============ PRICING ============ -->
+<div class="view" data-view="pricing"><div class="wrap">
+ <div class="crumb"><a href="#home" th="หน้าแรก">Home</a> / <span th="ราคา">Pricing</span></div>
+ <div class="pagehead"><h1 th="ราคาชัดเจน แสดงรวม VAT">Clear pricing, VAT shown</h1><p class="lead" th="มีเพียง 46% ที่เห็นว่าการจ่ายเพิ่ม 3–5 บาทคุ้มค่า เราจึงตั้งราคาให้ต่ำกว่า 1 บาทต่อออเดอร์ และไม่มีค่าธรรมเนียมแอบแฝง">Only 46% felt a 3–5 THB premium was worth it, so we keep the band under 1 baht an order with no hidden fees.</p></div>
+ <div class="tiers" style="margin-bottom:28px">
+  <div class="card tier"><h3 th="ทดลอง">Trial</h3><div class="price">0 <small th="บาท">THB</small></div><ul><li th="ซีล 200 ชิ้น">200 bands</li><li th="ตรวจขนาดฝาฟรี">Free lid-fit check</li><li th="โปสเตอร์คู่มือสี">Colour-key poster</li></ul><a class="btn o" href="#samples" style="width:100%" th="ขอตัวอย่าง">Request samples</a></div>
+  <div class="card tier hl"><span class="chip" th="ยอดนิยม">Most chosen</span><h3 style="margin-top:8px" th="เติมสต็อกรายเดือน">Monthly restock</h3><div class="price">0.97 <small th="บาท/ชิ้น รวม VAT">THB/band incl. VAT</small></div><ul><li th="5,000 ชิ้นขึ้นไปต่อเดือน">From 5,000 bands a month</li><li th="ส่งฟรีทั่วประเทศ">Free delivery nationwide</li><li th="ข้าม ปรับ หรือยกเลิกได้ทุกเดือน">Skip, change or cancel any month</li><li th="แดชบอร์ดแจ้งเตือนและใบรับรอง">Alerts &amp; certificate dashboard</li></ul><a class="btn" href="#product" style="width:100%" th="เริ่มแผนรายเดือน">Start a monthly plan</a></div>
+  <div class="card tier"><h3 th="องค์กรและผู้ค้าส่ง">Enterprise &amp; wholesale</h3><div class="price" style="font-size:30px" th="ขอใบเสนอราคา">Get a quote</div><ul><li th="100,000 ชิ้นขึ้นไปต่อเดือน">100,000+ bands a month</li><li th="พิมพ์โลโก้ฟรีเมื่อทำสัญญา 12 เดือน">Free logo print on 12-month contracts</li><li th="เครดิต 30 วัน">30-day credit terms</li><li th="ผู้ดูแลบัญชีเฉพาะ">Dedicated account manager</li></ul><a class="btn o" href="#help" style="width:100%" th="ติดต่อฝ่ายขาย">Contact sales</a></div>
+ </div>
+ <div class="card" style="margin-bottom:56px"><h3 th="ค่าใช้จ่ายเพิ่มเติม">Add-ons and fees</h3>
+  <div class="scroll"><table class="t"><thead><tr><th th="รายการ">Item</th><th th="ราคาก่อน VAT">Before VAT</th><th th="รวม VAT 7%">Incl. 7% VAT</th></tr></thead><tbody>
+   <tr><td th="ซีล มาตรฐาน หรือ ยาว">Seal Band, standard or long</td><td>0.91 / band</td><td>0.97 / band</td></tr>
+   <tr><td th="พิมพ์โลโก้ร้าน (ขั้นต่ำ 25,000 ชิ้น)">Logo print (min. 25,000)</td><td>0.12 / band</td><td>0.13 / band</td></tr>
+   <tr><td th="ค่าส่ง สั่งครั้งเดียว">Delivery, one-time order</td><td>150.00</td><td>160.50</td></tr>
+   <tr><td th="ค่าส่ง แผนรายเดือน">Delivery, monthly plan</td><td th="ฟรี">Free</td><td th="ฟรี">Free</td></tr>
+  </tbody></table></div>
+  <p class="note" th="ราคาต้นแบบ หน่วยเป็นบาท ปัดเศษ 2 ตำแหน่ง ใบกำกับภาษีเต็มรูปแบบออกให้ทุกคำสั่งซื้อ">Prototype prices in THB, rounded to 2 decimals. A full tax invoice is issued for every order.</p></div>
+</div></div>
+
+<!-- ============ WHERE ============ -->
+<div class="view" data-view="where"><div class="wrap">
+ <div class="crumb"><a href="#home" th="หน้าแรก">Home</a> / <span th="ร้านที่ใช้ IRIS">Where to find</span></div>
+ <div class="pagehead"><h1 th="หาร้านที่ใช้ซีล IRIS">Find shops that use IRIS seals</h1><p class="lead" th="68% อยากให้หาซื้อได้ในซูเปอร์มาร์เก็ต ร้านสะดวกซื้อ และแอปเดลิเวอรี ร้านที่ร่วมโครงการแสดงป้าย IRIS Sealed">68% want it available at supermarkets, convenience stores and delivery apps. Partner shops show an "IRIS Sealed" badge.</p></div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px">
+  <div style="flex:1;min-width:220px"><label class="f" for="ws" th="ค้นหาชื่อร้านหรือเมนู">Search shop or dish</label><input class="inp" id="ws" type="search" placeholder="som tam / ส้มตำ"></div>
+  <div style="min-width:200px"><label class="f" for="wa" th="พื้นที่">Area</label><select class="inp" id="wa"><option value="" th="ทุกพื้นที่">All areas</option><option>Bangkok</option><option>Nonthaburi</option><option>Chiang Mai</option><option>Khon Kaen</option><option>Phuket</option></select></div>
+  <div style="min-width:200px"><label class="f" for="wt" th="ประเภท">Type</label><select class="inp" id="wt"><option value="" th="ทั้งหมด">All</option><option value="r" th="ร้านอาหาร">Restaurant</option><option value="c" th="คลาวด์คิทเช่น">Cloud kitchen</option><option value="h" th="โรงแรม">Hotel</option><option value="s" th="ร้านค้าปลีก">Retail store</option></select></div>
+ </div>
+ <p class="small mut" id="wcount" aria-live="polite"></p>
+ <div class="shoplist" id="shops"></div>
+ <p class="note" th="รายชื่อร้านเป็นตัวอย่างสำหรับต้นแบบ">Shop names are samples for the prototype.</p>
+ <div class="card soft" style="margin:30px 0 56px"><h3 th="ซื้อซีลผ่านผู้ค้าส่ง">Buy bands through a wholesaler</h3><p class="mut" style="margin:0" th="ร้านขนาดเล็กซื้อซีลพร้อมกล่องจากร้านบรรจุภัณฑ์ที่เป็นตัวแทนได้ เช่น ย่านสำเพ็ง ตลาดไท และร้านวัสดุเบเกอรี่ (ตัวแทนจะประกาศเมื่อเปิดตัว)">Small shops can buy bands with boxes from packaging resellers, such as in Sampeng, Talaad Thai and bakery supply stores. Resellers will be listed at launch.</p></div>
+</div></div>
+
+<!-- ============ SAMPLES ============ -->
+<div class="view" data-view="samples"><div class="wrap">
+ <div class="crumb"><a href="#home" th="หน้าแรก">Home</a> / <span th="ขอตัวอย่างฟรี">Free samples</span></div>
+ <div class="pagehead"><h1 th="รับซีลฟรี 200 ชิ้น">Get 200 free bands</h1><p class="lead" th="กรอก 1 นาที ทีมงานจะติดต่อกลับภายใน 1 วันทำการ">Takes a minute. Our team replies within one working day.</p></div>
+ <div class="two">
+  <div class="card" id="sBox">
+   <form id="sampleForm" novalidate>
+    <div class="fr"><div><label class="f req" for="bn" th="ชื่อร้าน/บริษัท">Business name</label><input class="inp" id="bn" required autocomplete="organization"></div>
+     <div><label class="f req" for="bt" th="ประเภทธุรกิจ">Business type</label><select class="inp" id="bt"><option th="ร้านอาหาร / เครือร้าน">Restaurant / chain</option><option th="คลาวด์คิทเช่น">Cloud kitchen</option><option th="โรงแรม / จัดเลี้ยง">Hotel / catering</option><option th="ผู้ค้าส่งบรรจุภัณฑ์">Packaging wholesaler</option><option th="อื่น ๆ">Other</option></select></div></div>
+    <div class="fld"><span class="f" th="ภาชนะที่ใช้อยู่">Containers you use now</span>
+     <div class="checks"><label><input type="checkbox" id="c1" checked><span th="กล่องกระดาษ">Kraft box</span></label><label><input type="checkbox" id="c2"><span th="ชาม">Bowl</span></label><label><input type="checkbox" id="c3"><span th="กล่องฝาพับ">Clamshell</span></label><label><input type="checkbox" id="c4"><span th="ถาด">Tray</span></label><label><input type="checkbox" id="c5"><span th="กล่องโฟม">Foam box</span></label></div></div>
+    <div class="fr"><div><label class="f" for="od" th="ออเดอร์เดลิเวอรีต่อวัน">Delivery orders per day</label><select class="inp" id="od"><option th="ต่ำกว่า 100">Under 100</option><option selected>100–500</option><option>500–2,000</option><option>2,000+</option></select></div>
+     <div><label class="f" for="fd" th="อาหารที่ขายมากที่สุด">Main food type</label><select class="inp" id="fd"><option th="เนื้อสัตว์ / ไก่ / อาหารทะเล">Meat / chicken / seafood</option><option th="ข้าวและกับข้าว">Rice dishes</option><option th="สลัด / ผลไม้">Salad / fruit</option><option th="ขนม / เบเกอรี่">Desserts / bakery</option></select></div></div>
+    <div class="fr"><div><label class="f req" for="cn" th="ชื่อผู้ติดต่อ">Contact name</label><input class="inp" id="cn" required autocomplete="name"></div>
+     <div><label class="f req" for="ph" th="เบอร์โทร">Phone</label><input class="inp" id="ph" required type="tel" autocomplete="tel" placeholder="08x-xxx-xxxx"></div></div>
+    <div class="fr"><div><label class="f" for="ln">LINE ID</label><input class="inp" id="ln"></div><div><label class="f" for="em" th="อีเมล">Email</label><input class="inp" id="em" type="email" autocomplete="email"></div></div>
+    <div class="fld"><label class="f req" for="ad" th="ที่อยู่จัดส่งตัวอย่าง">Address for samples</label><textarea class="inp" id="ad" required autocomplete="street-address"></textarea></div>
+    <label class="consent"><input type="checkbox" id="pd1" required><span th="ฉันได้อ่าน<a href='#legal'>ประกาศความเป็นส่วนตัว</a> และยินยอมให้ IRIS ใช้ข้อมูลนี้เพื่อจัดส่งตัวอย่างและติดต่อกลับ (จำเป็น)">I have read the <a href="#legal">privacy notice</a> and agree IRIS may use this data to send samples and contact me (required).</span></label>
+    <label class="consent"><input type="checkbox" id="pd2"><span th="ยินยอมรับข่าวสารและโปรโมชันทาง LINE หรืออีเมล (ไม่บังคับ ถอนได้ทุกเมื่อ)">Send me news and offers by LINE or email (optional, withdraw any time).</span></label>
+    <p class="small" id="sErr" style="color:var(--red)" role="alert"></p>
+    <button class="btn" type="submit" style="width:100%" th="ส่งคำขอ">Send request</button>
+   </form>
+  </div>
+  <div>
+   <div class="card soft"><h3 th="ขั้นตอนถัดไป">What happens next</h3>
+    <ol class="steps">
+     <li><div><b th="โทรคุยภายใน 1 วันทำการ">We call within 1 working day</b><br><span class="mut small" th="ถามเรื่องเมนู ภาชนะ และปริมาณ">About your menu, containers and volume</span></div></li>
+     <li><div><b th="ตรวจขนาดฝาและส่งซีล 200 ชิ้น">Lid check + 200 bands</b><br><span class="mut small" th="ถึงร้านใน 3 วันทำการ">Arrives in 3 working days</span></div></li>
+     <li><div><b th="ทดลองในครัว 1 สัปดาห์">One-week kitchen trial</b><br><span class="mut small" th="พร้อมโปสเตอร์และวิดีโอสอนพนักงาน">With poster and staff video</span></div></li>
+     <li><div><b th="ดูผลและเลือกแผน">Review results, choose a plan</b><br><span class="mut small" th="ไม่มีข้อผูกมัด">No commitment</span></div></li>
+    </ol></div>
+   <div class="card" style="margin-top:16px"><img src="img/bowl.jpg" alt="Seal Band on a bowl" style="border-radius:10px;aspect-ratio:16/9;object-fit:cover;margin-bottom:10px"><b th="ไม่ต้องเปลี่ยนกล่อง">No box switching</b><p class="mut small" style="margin:4px 0 0" th="ซีลคาดทับภาชนะที่ร้านใช้อยู่แล้ว">The band wraps containers you already stock.</p></div>
+  </div>
+ </div>
+</div></div>
+
+<!-- ============ ORDER ============ -->
+<div class="view" data-view="order"><div class="wrap">
+ <div class="crumb"><a href="#home" th="หน้าแรก">Home</a> / <span th="ตะกร้าและชำระเงิน">Cart &amp; checkout</span></div>
+ <div class="pagehead" style="padding-bottom:10px"><h1 th="ตะกร้าและชำระเงิน">Cart &amp; checkout</h1></div>
+ <div class="stepper"><div class="on" data-st="1" th="1. ตะกร้า">1. Cart</div><div data-st="2" th="2. ใบกำกับภาษีและจัดส่ง">2. Tax invoice &amp; delivery</div><div data-st="3" th="3. ชำระเงิน">3. Payment</div><div data-st="4" th="4. เสร็จสิ้น">4. Done</div></div>
+ <div class="two">
+  <div>
+   <div class="card" data-step="1">
+    <h3 th="รายการในตะกร้า">Your cart</h3>
+    <div style="display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap">
+     <img src="img/band.jpg" alt="" style="width:76px;height:60px;object-fit:cover;border-radius:8px">
+     <div style="flex:1;min-width:140px"><b>Seal Band</b><br><span class="small mut" id="cartDesc"></span></div>
+     <select class="inp" id="cq" style="max-width:140px" aria-label="Quantity"><option value="5000">5,000</option><option value="10000">10,000</option><option value="25000" selected>25,000</option><option value="50000">50,000</option><option value="100000">100,000</option></select>
+    </div>
+    <h3 style="margin-top:18px" th="ซื้อครั้งเดียว หรือ เติมอัตโนมัติ">One-time or monthly?</h3>
+    <div class="radio">
+     <label><input type="radio" name="plan" id="pSub" checked><span><b th="เติมสต็อกรายเดือน">Monthly restock</b> <span class="chip" th="ส่งฟรี">Free delivery</span><br><span class="mut small" th="ส่งทุกเดือน ข้าม ปรับ หรือยกเลิกได้ก่อนวันตัดรอบ 5 วัน">Ships monthly. Skip, change or cancel up to 5 days before each cycle.</span></span></label>
+     <label><input type="radio" name="plan" id="pOne"><span><b th="สั่งครั้งเดียว">One-time order</b><br><span class="mut small" th="ค่าส่ง 150 บาท ก่อน VAT">150 THB delivery before VAT</span></span></label>
+    </div>
+    <button class="btn" style="margin-top:20px" data-go="2" th="ถัดไป">Continue</button>
+   </div>
+   <div class="card" data-step="2" hidden>
+    <h3 th="ข้อมูลใบกำกับภาษี">Tax invoice details</h3>
+    <div class="radio" style="margin-bottom:14px"><label><input type="radio" name="ent" id="eCo" checked><span th="นิติบุคคล">Company</span></label><label><input type="radio" name="ent" id="ePe"><span th="บุคคลธรรมดา">Individual</span></label></div>
+    <div class="fr"><div><label class="f req" for="oc" th="ชื่อตามใบทะเบียน">Registered name</label><input class="inp" id="oc" required placeholder="Krua Baan Kitchen Co., Ltd."></div>
+     <div><label class="f req" for="ot" th="เลขประจำตัวผู้เสียภาษี 13 หลัก">13-digit tax ID</label><input class="inp" id="ot" required placeholder="0105566012345" inputmode="numeric" maxlength="13"></div></div>
+    <div class="fr"><div><label class="f" for="ob" th="สำนักงานใหญ่ / สาขาที่">Head office / branch no.</label><input class="inp" id="ob" placeholder="00000"></div>
+     <div><label class="f req" for="oe" th="อีเมลรับใบกำกับภาษีอิเล็กทรอนิกส์">Email for e-Tax invoice</label><input class="inp" id="oe" type="email" required placeholder="account@yourshop.co.th"></div></div>
+    <div class="fld"><label class="f req" for="oa" th="ที่อยู่จัดส่ง">Delivery address</label><textarea class="inp" id="oa" required placeholder="88/12 Sukhumvit 55, Khlong Tan Nuea, Watthana, Bangkok 10110"></textarea></div>
+    <div class="fr"><div><label class="f" for="odate" th="วันจัดส่งรอบแรก">First delivery</label><input class="inp" id="odate" type="date"></div>
+     <div><label class="f" for="otime" th="ช่วงเวลา">Time window</label><select class="inp" id="otime"><option th="9:00–11:00 ก่อนร้านเปิด">9:00–11:00, before service</option><option>14:00–16:00</option></select></div></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn o" data-go="1" th="ย้อนกลับ">Back</button><p class="small" id="oErr" style="color:var(--red)" role="alert"></p><button class="btn" id="toPay" th="ถัดไป: ชำระเงิน">Continue to payment</button></div>
+   </div>
+   <div class="card" data-step="3" hidden>
+    <h3 th="วิธีชำระเงิน">Payment method</h3>
+    <div class="radio">
+     <label><input type="radio" name="pay" id="pay1" checked><span><b>Thai QR PromptPay</b><br><span class="mut small" th="สแกนจ่ายผ่านแอปธนาคาร ยืนยันอัตโนมัติ">Scan with any bank app, confirmed automatically</span></span></label>
+     <label><input type="radio" name="pay" id="pay2"><span><b th="บัตรเครดิต / เดบิต">Credit / debit card</b><br><span class="mut small" th="ชำระผ่านหน้าผู้ให้บริการรับชำระที่ได้มาตรฐาน PCI DSS เว็บไซต์ IRIS ไม่เก็บเลขบัตร">Paid on a PCI DSS payment gateway page. IRIS never stores card numbers.</span></span></label>
+     <label><input type="radio" name="pay" id="pay3"><span><b th="เครดิต 30 วัน">30-day credit</b><br><span class="mut small" th="สำหรับบัญชีนิติบุคคลที่ผ่านการอนุมัติ">For approved company accounts</span></span></label>
+    </div>
+    <label class="consent" style="margin-top:16px"><input type="checkbox" id="tos"><span th="ฉันยอมรับ<a href='#legal'>ข้อกำหนดการขาย</a> รวมถึงเงื่อนไขการคืนสินค้าและข้อจำกัดของแถบสี">I accept the <a href="#legal">terms of sale</a>, including returns and the colour-strip limits.</span></label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn o" data-go="2" th="ย้อนกลับ">Back</button><button class="btn" id="placeBtn" disabled th="ยืนยันและชำระเงิน">Confirm and pay</button></div>
+   </div>
+   <div class="card okp" data-step="4" hidden>
+    <div class="tick">✓</div><h2 th="ได้รับคำสั่งซื้อแล้ว">Order received</h2>
+    <p class="mut"><span th="เลขคำสั่งซื้อ">Order</span> <b id="oRef">IR-24117</b><br><span th="ทีมงานจะส่งรายละเอียดการชำระเงินทางอีเมลภายใน 1 วันทำการ และส่งใบกำกับภาษีอิเล็กทรอนิกส์หลังชำระเงิน">We will email payment details within 1 working day. Your e-Tax invoice is sent after payment.</span></p>
+    <p><b th="จัดส่งรอบแรก:">First delivery:</b> <span id="oWhen"></span></p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn" href="#account" th="ไปที่บัญชีธุรกิจ">Go to my account</a><button class="btn o" data-go="1" th="สั่งเพิ่ม">New order</button></div>
+   </div>
+  </div>
+  <aside class="card sum" style="position:sticky;top:86px">
+   <h3 th="สรุปคำสั่งซื้อ">Order summary</h3>
+   <div class="row"><span>Seal Band × <span id="sQty"></span></span><span id="sBase"></span></div>
+   <div class="row"><span th="พิมพ์โลโก้">Logo print</span><span id="sLogo"></span></div>
+   <div class="row"><span th="ค่าจัดส่ง">Delivery</span><span id="sShip"></span></div>
+   <div class="row"><span th="ยอดก่อน VAT">Subtotal before VAT</span><span id="sSub"></span></div>
+   <div class="row"><span>VAT 7%</span><span id="sVat"></span></div>
+   <div class="row tot"><span th="รวมทั้งสิ้น (บาท)">Total (THB)</span><span id="sTot"></span></div>
+   <p class="small mut" id="sNote"></p>
+   <div class="callout" style="background:var(--g0);border-color:var(--line);color:var(--ink)"><svg width="20" height="20" style="color:var(--g);flex:none"><use href="#flask"/></svg><span th="ทุกล็อตมีใบรับรองแล็บใน QR · คืนสินค้าได้ภายใน 7 วันหากกล่องเสียหายหรือสีผิดปกติ">Every lot has its lab certificate in the QR · Returns within 7 days for damaged cartons or faulty colour.</span></div>
+  </aside>
+ </div>
+</div></div>
+
+<!-- ============ ACCOUNT ============ -->
+<div class="view" data-view="account"><div class="wrap dash">
+ <nav class="side" aria-label="Account" id="acctNav">
+  <button class="on" data-pane="ov" th="ภาพรวม">Overview</button>
+  <button data-pane="al" th="แจ้งเตือนจากลูกค้า">Diner alerts</button>
+  <button data-pane="or" th="คำสั่งซื้อและใบกำกับภาษี">Orders &amp; invoices</button>
+  <button data-pane="ce" th="ใบรับรองล็อต">Lot certificates</button>
+  <button data-pane="tr" th="อบรมพนักงาน">Staff training</button>
+  <button data-pane="se" th="ทีมและความเป็นส่วนตัว">Team &amp; privacy</button>
+ </nav>
+ <div>
+  <h1 style="font-size:clamp(26px,3.2vw,34px)" th="สวัสดี ครัวบ้าน คิทเช่น">Hello, Krua Baan Kitchen</h1>
+  <p class="mut" th="3 สาขา · แผนรายเดือน 25,000 ชิ้น · ผู้ดูแลบัญชี: คุณนภา">3 branches · Monthly plan 25,000 bands · Account manager: Khun Napa</p>
+  <div class="pane on" data-p="ov">
+   <div class="kpis">
+    <div class="card kpi"><span class="mut small" th="รอบส่งถัดไป">Next restock</span><b th="2 ม.ค. 2570">2 Jan 2027</b><span class="small" th="25,000 ชิ้น · ตัดรอบ 28 ธ.ค.">25,000 bands · cut-off 28 Dec</span><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn sm" data-toast="qty" th="แก้จำนวน">Change</button><button class="btn sm o" data-toast="skip" th="ข้ามรอบนี้">Skip</button></div></div>
+    <div class="card kpi"><span class="mut small" th="ซีลคงเหลือ (ประมาณ)">Bands left (est.)</span><b>9,400</b><div class="gauge"><i style="width:38%"></i></div><span class="small mut" th="พอใช้ประมาณ 11 วัน">About 11 days at current pace</span></div>
+    <div class="card kpi"><span class="mut small" th="ลูกค้าสแกนเดือนนี้">Diner scans this month</span><b>1,284</b><span class="small mut" th="5.6% ของออเดอร์ · คะแนนเฉลี่ย 4.3/5">5.6% of orders · avg rating 4.3/5</span></div>
+    <div class="card kpi"><span class="mut small" th="แจ้งเตือนที่ยังเปิดอยู่">Open alerts</span><b style="color:#6a7a12">2</b><span class="small mut" th="ตอบภายใน 24 ชั่วโมง">Reply within 24 hours</span></div>
+   </div>
+   <div class="card"><h3 th="สิ่งที่ลูกค้าบอก (จากการสแกน)">What diners say (after scanning)</h3>
+    <div id="fb"></div><p class="note" th="ข้อมูลตัวอย่าง · ถามลูกค้า 3 ข้อ ตามตัวแปรในแบบสำรวจเดิม">Sample data · 3 quick questions matching our survey variables.</p></div>
+  </div>
+  <div class="pane" data-p="al"><div class="card"><h3 th="แจ้งเตือนจากลูกค้า">Diner alerts</h3><div class="scroll"><table class="t"><thead><tr><th th="เวลา">Time</th><th th="สาขา">Branch</th><th th="เมนู">Item</th><th th="แพ็กเมื่อ">Packed</th><th th="สี">Strip</th><th th="สถานะ">Status</th><th></th></tr></thead><tbody id="alRows"></tbody></table></div><p class="note" th="ตอบลูกค้าภายใน 24 ชั่วโมง ข้อมูลติดต่อของลูกค้าแสดงเฉพาะเมื่อลูกค้ายินยอม">Reply within 24 hours. A diner's contact details show only if they consented.</p></div></div>
+  <div class="pane" data-p="or"><div class="card"><h3 th="คำสั่งซื้อและใบกำกับภาษี">Orders &amp; tax invoices</h3><div class="scroll"><table class="t"><thead><tr><th th="เลขที่">No.</th><th th="วันที่">Date</th><th th="จำนวน">Qty</th><th th="ยอดรวม VAT">Total incl. VAT</th><th th="สถานะ">Status</th><th th="เอกสาร">Documents</th></tr></thead><tbody id="orRows"></tbody></table></div></div></div>
+  <div class="pane" data-p="ce"><div class="card"><h3 th="ใบรับรองล็อต">Lot certificates</h3><div class="scroll"><table class="t"><thead><tr><th th="ล็อต">Lot</th><th th="ฟาร์ม">Farm</th><th th="วันที่ตรวจ">Tested</th><th th="ผล">Result</th><th></th></tr></thead><tbody id="ceRows"></tbody></table></div></div></div>
+  <div class="pane" data-p="tr"><div class="grid g2">
+   <div class="card"><h3 th="ชุดอบรม">Training kit</h3><ul class="tl"><li><span><b th="โปสเตอร์คู่มือสี">Colour-key poster</b><br><span class="mut" th="ไทย อังกฤษ เมียนมา">Thai, English, Burmese</span></span></li><li><span><b th="วิดีโอคาดซีล 3 วินาที">3-second sealing video</b><br><span class="mut" th="ความยาว 45 วินาที">45 seconds long</span></span></li><li><span><b th="แบบทดสอบ 5 ข้อ">5-question quiz</b><br><span class="mut" th="ผ่านแล้ว 11 จาก 14 คน">11 of 14 staff passed</span></span></li></ul><button class="btn sm o" data-toast="train" th="เปิดชุดอบรม">Open kit</button></div>
+   <div class="card"><h3 th="ป้าย IRIS Sealed">"IRIS Sealed" badge</h3><p class="mut small" th="ใช้กับรูปเมนูในแอปเดลิเวอรีและหน้าร้าน เพื่อบอกลูกค้าว่าร้านใช้ซีลตรวจสอบได้">Use it on delivery-app menu photos and your storefront to tell diners you use checkable seals.</p><div style="display:inline-flex;gap:8px;align-items:center;border:2px solid var(--g);border-radius:999px;padding:6px 14px;color:var(--g);font-weight:700"><svg width="20" height="20"><use href="#lotus"/></svg>IRIS Sealed</div><br><button class="btn sm o" style="margin-top:12px" data-toast="badge" th="ดาวน์โหลดป้าย">Download badge</button></div>
+  </div></div>
+  <div class="pane" data-p="se"><div class="grid g2">
+   <div class="card"><h3 th="ผู้ใช้งาน">Team members</h3><div class="scroll"><table class="t"><thead><tr><th th="ชื่อ">Name</th><th th="สิทธิ์">Role</th></tr></thead><tbody><tr><td>Khun Somchai</td><td th="เจ้าของ (สั่งซื้อ ชำระเงิน)">Owner (orders, billing)</td></tr><tr><td>Khun Ploy</td><td th="ผู้จัดการสาขา (แจ้งเตือน)">Branch manager (alerts)</td></tr><tr><td>Asok kitchen</td><td th="พนักงาน (อบรมเท่านั้น)">Staff (training only)</td></tr></tbody></table></div><button class="btn sm o" style="margin-top:12px" data-toast="invite" th="เชิญผู้ใช้">Invite member</button></div>
+   <div class="card"><h3 th="ความเป็นส่วนตัวและความยินยอม">Privacy &amp; consent</h3>
+    <label class="consent"><input type="checkbox" checked disabled><span th="ใช้ข้อมูลเพื่อทำสัญญาและจัดส่ง (ฐานสัญญา)">Use data to fulfil orders (contract basis)</span></label>
+    <label class="consent"><input type="checkbox" id="mk" checked><span th="รับข่าวสารและโปรโมชัน">Receive news and offers</span></label>
+    <label class="consent"><input type="checkbox" id="an"><span th="ใช้ข้อมูลการสแกนแบบไม่ระบุตัวตนในรายงานอุตสาหกรรม">Include anonymised scan data in industry reports</span></label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn sm o" data-toast="export" th="ขอสำเนาข้อมูล">Request my data</button><button class="btn sm o" data-toast="delete" th="ขอลบบัญชี">Request deletion</button></div>
+    <p class="note" th="ตามสิทธิของเจ้าของข้อมูลภายใต้ พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 เราตอบภายใน 30 วัน">Your rights under the Personal Data Protection Act B.E. 2562 (2019). We respond within 30 days.</p></div>
+  </div></div>
+  <p class="note" th="ข้อมูลในบัญชีนี้เป็นตัวอย่างสำหรับต้นแบบ">Account data is sample data for the prototype.</p>
+ </div>
+</div></div>
+
+<!-- ============ VERIFY ============ -->
+<div class="view" data-view="verify"><div class="wrap vwrap">
+ <div class="vnote">
+  <div class="card"><b th="หน้านี้คืออะไร">What this is</b><br><span th="หน้าที่ลูกค้าเห็นบนมือถือหลังสแกน QR บนซีล เปิดในเบราว์เซอร์ ไม่ต้องลงแอป ไม่ต้องล็อกอิน">What a diner sees after scanning the band's QR. Opens in the browser, no app, no login.</span></div>
+  <div class="card"><b th="ทำไมถามสีก่อน">Why colour comes first</b><br><span th="ตัวบ่งชี้สีเป็นปัจจัยอันดับหนึ่งในการเลือก (30%) และ 48% สงสัยว่าทำงานจริงไหม จึงให้คำตอบที่ชัดเจนก่อน">The colour indicator was the top deciding factor (30%) and 48% doubted it, so a clear answer comes first.</span></div>
+  <div class="card"><b th="ทำไมมีเวลาแพ็ก">Why packing time</b><br><span th="21% ยังเลือกวันที่ที่พิมพ์เป็นปัจจัยหลัก จึงแสดงเวลาแพ็กคู่กับสี">21% still chose a printed date as their main factor, so packing time sits next to the colour.</span></div>
+ </div>
+ <div class="phone">
+  <div class="ph-top">
+   <span class="logo" style="color:#fff;font-size:18px"><svg width="26" height="26"><use href="#lotus"/></svg>IRIS</span>
+   <div class="vbadge"><span class="tick">✓</span><span><b th="ซีลแท้ ตรวจสอบแล้ว">Genuine seal, verified</b><br><span style="font-size:13px;opacity:.9" th="ครัวบ้าน คิทเช่น สาขาทองหล่อ · แพ็ก 17 ธ.ค. 12:41">Krua Baan Kitchen, Thonglor · packed 17 Dec, 12:41</span></span></div>
+  </div>
+  <div class="ph-body">
+   <h3 th="แถบบนซีลเป็นสีอะไร">What colour is the strip?</h3>
+   <div class="colors" id="colors"></div>
+   <div class="res" id="vres" aria-live="polite"></div>
+   <p class="tiny mut" th="แถบสีเป็นตัวช่วยตัดสินใจ หากอาหารมีกลิ่นหรือลักษณะผิดปกติ โปรดอย่ารับประทาน แม้แถบจะเป็นสีน้ำเงิน">The strip is a guide. If food smells or looks wrong, don't eat it, even if the strip is blue.</p>
+   <h3 th="ที่มาของซีลนี้">Where this seal came from</h3>
+   <ul class="tl">
+    <li><span><b th="ใบบัวจากฟาร์ม GAP">GAP lotus farm</b><br><span class="mut" th="บ่อเพาะเลี้ยง นครปฐม · เก็บ พ.ย. 2569">Cultivated pond, Nakhon Pathom · Nov 2026</span></span></li>
+    <li><span><b th="ตรวจแล็บแล้ว ผ่าน">Lab tested, passed</b><br><span class="mut" th="ตะกั่ว แคดเมียม สารหนู การแพร่ของสี">Lead, cadmium, arsenic, dye migration</span></span></li>
+    <li><span><b th="ล็อต IR-2612-0417">Lot IR-2612-0417</b><br><span class="mut" th="ผลิต 2 ธ.ค. 2569">Made 2 Dec 2026</span></span></li>
+   </ul>
+   <div class="res" style="background:var(--g0)"><b th="หลังทานเสร็จ">After your meal</b><br><span th="ซีลนี้ไม่มีพลาสติก ทิ้งรวมกับเศษอาหารได้">This band has no plastic. Put it in with food waste.</span></div>
+   <div class="card" style="padding:14px;margin-bottom:12px" id="srv">
+    <b th="ช่วยตอบ 3 ข้อ (ไม่บังคับ ไม่ระบุตัวตน)">3 quick questions (optional, anonymous)</b>
+    <div class="small" style="margin-top:8px" th="1. คุณจะเลือกร้านที่ใช้ซีลนี้มากกว่าร้านที่ใช้กล่องโฟมไหม">1. Would you choose a shop with this seal over foam packaging?</div><div class="stars" data-q="1"></div>
+    <div class="small" th="2. ซีลนี้ทำให้คุณมั่นใจในความสดมากขึ้นไหม">2. Did this seal make you more confident the food was fresh?</div><div class="stars" data-q="2"></div>
+    <div class="small" th="3. คุณจะแนะนำร้านนี้ให้เพื่อนไหม">3. Would you recommend this shop to friends?</div><div class="stars" data-q="3"></div>
+    <div class="tiny mut" style="display:flex;justify-content:space-between"><span th="1 = ไม่เลย">1 = not at all</span><span th="5 = แน่นอน">5 = definitely</span></div>
+    <button class="btn sm" style="width:100%;margin-top:10px" id="srvBtn" th="ส่งคำตอบ">Send answers</button>
+   </div>
+   <button class="btn o" style="width:100%" id="repBtn" th="แจ้งปัญหากับร้าน">Report a problem to the shop</button>
+   <form id="repForm" class="hidden" style="margin-top:12px">
+    <label class="f" for="rp" th="เกิดอะไรขึ้น">What happened?</label>
+    <select class="inp" id="rp"><option th="แถบเป็นสีเขียวเหลือง">Strip is green-yellow</option><option th="ซีลขาดหรือถูกเปิด">Seal torn or opened</option><option th="อาหารมีกลิ่นหรือลักษณะผิดปกติ">Food smells or looks wrong</option><option th="อื่น ๆ">Other</option></select>
+    <label class="f" for="rpp" style="margin-top:10px" th="เบอร์โทรให้ร้านติดต่อกลับ (ไม่บังคับ)">Phone for the shop to reply (optional)</label>
+    <input class="inp" id="rpp" type="tel">
+    <label class="consent"><input type="checkbox" id="rpc"><span th="ยินยอมให้ส่งเบอร์นี้ให้ร้านเพื่อติดต่อกลับเรื่องนี้เท่านั้น">I agree my number is shared with the shop only to reply about this.</span></label>
+    <button class="btn" style="width:100%" th="ส่งเรื่อง">Send report</button>
+   </form>
+   <div id="repOk" class="res hidden" style="background:#e4f4e8;margin-top:12px" role="status"><b th="ส่งเรื่องแล้ว">Report sent</b><br><span th="ร้านได้รับแจ้งแล้ว และ IRIS จะตรวจสอบล็อตนี้ หากต้องการคืนเงิน โปรดติดต่อผ่านแอปที่คุณสั่ง">The shop has been notified and IRIS will review this lot. For a refund, contact the app you ordered from.</span></div>
+   <div style="display:flex;gap:8px;margin-top:14px"><a class="btn sm o" style="flex:1" href="#where" th="หาร้านอื่นที่ใช้ IRIS">More IRIS shops</a><a class="btn sm o" style="flex:1" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Firis-lotus.example" th="แชร์ทาง LINE">Share on LINE</a></div>
+   <p class="tiny mut" style="margin-top:12px" th="หน้านี้ไม่เก็บข้อมูลส่วนบุคคล เว้นแต่คุณกรอกเบอร์โทรและยินยอม · <a href='#legal'>ประกาศความเป็นส่วนตัว</a>">This page collects no personal data unless you enter a phone number and consent. · <a href="#legal">Privacy notice</a></p>
+  </div>
+ </div>
+ <div class="vnote">
+  <div class="card"><b th="คำถาม 3 ข้อมาจากไหน">Where the 3 questions come from</b><br><span th="ตรงกับตัวแปร Y1 ในแบบสำรวจ (เลือกร้าน แนะนำต่อ) ทำให้ติดตามผลหลังเปิดตัวเทียบกับค่าเดิม 3.67/5 ได้">They mirror Y1 in our survey (choose the shop, recommend it), so we can track results after launch against the 3.67/5 baseline.</span></div>
+  <div class="card"><b th="ปิดวงจรกับร้าน">Closes the loop</b><br><span th="การแจ้งปัญหาไปที่บัญชีของร้านและระบบหลังบ้านของ IRIS ทันที พร้อมเลขล็อต">A report goes straight to the shop's account and IRIS back office, tagged with the lot number.</span></div>
+ </div>
+</div></div>
+
+<!-- ============ HELP ============ -->
+<div class="view" data-view="help"><div class="wrap">
+ <div class="crumb"><a href="#home" th="หน้าแรก">Home</a> / <span th="ช่วยเหลือและติดต่อ">Help &amp; contact</span></div>
+ <div class="pagehead"><h1 th="ช่วยเหลือและติดต่อ">Help &amp; contact</h1></div>
+ <div class="two">
+  <div>
+   <details open><summary th="ซีลไม่สัมผัสอาหาร ปลอดภัยไหม">Is it safe if it never touches food?</summary><p th="ซีลคาดด้านนอกภาชนะ ทุกล็อตตรวจโลหะหนักและการแพร่ของสี ผลดูได้จาก QR">It wraps the outside of the container. Every lot is tested for heavy metals and dye migration, with results in the QR.</p></details>
+   <details><summary th="ต้องเปลี่ยนกล่องไหม">Do I need new boxes?</summary><p th="ไม่ต้อง ใช้กับกล่องกระดาษ ชาม กล่องฝาพับ และถาดที่ร้านมีอยู่">No. It fits the kraft boxes, bowls, clamshells and trays you already stock.</p></details>
+   <details><summary th="สั่งขั้นต่ำเท่าไร">What is the minimum order?</summary><p th="5,000 ชิ้น หรือขอตัวอย่างฟรี 200 ชิ้นก่อน">5,000 bands, or start with 200 free samples.</p></details>
+   <details><summary th="คืนสินค้าได้ไหม">Can I return bands?</summary><p th="คืนได้ภายใน 7 วันหลังรับสินค้า หากกล่องเสียหาย หรือแถบสีผิดปกติก่อนใช้งาน">Within 7 days of delivery if a carton is damaged or the strips are faulty before use.</p></details>
+   <details><summary th="ออกใบกำกับภาษีเต็มรูปได้ไหม">Do you issue full tax invoices?</summary><p th="ได้ ออกใบกำกับภาษีอิเล็กทรอนิกส์ (e-Tax Invoice) ทุกคำสั่งซื้อ">Yes, an e-Tax invoice for every order.</p></details>
+   <details><summary th="ร้านขนาดเล็กซื้อได้ไหม">Can small shops buy?</summary><p th="ได้ ผ่านผู้ค้าส่งบรรจุภัณฑ์ที่เป็นตัวแทน หรือแผนเริ่มต้น 5,000 ชิ้น">Yes, through reseller packaging shops or the 5,000-band plan.</p></details>
+  </div>
+  <div class="card">
+   <h3 th="ติดต่อเรา">Contact us</h3>
+   <p class="small" th="ฝ่ายขายและบริการลูกค้า จันทร์–เสาร์ 8:00–18:00">Sales and support, Mon–Sat 8:00–18:00</p>
+   <p class="small"><b th="โทร">Phone</b> 02-xxx-xxxx<br><b>LINE</b> @irislotus<br><b th="อีเมล">Email</b> hello@iris-lotus.example</p>
+   <form id="ctForm">
+    <div class="fld"><label class="f req" for="cmsg" th="ข้อความ">Message</label><textarea class="inp" id="cmsg" required></textarea></div>
+    <div class="fld"><label class="f req" for="cmail" th="อีเมลหรือเบอร์โทร">Email or phone</label><input class="inp" id="cmail" required></div>
+    <label class="consent"><input type="checkbox" id="cpd" required><span th="ยินยอมให้ใช้ข้อมูลนี้เพื่อตอบคำถามของฉัน (จำเป็น)">Use this data to answer my question (required).</span></label>
+    <button class="btn" style="width:100%" th="ส่งข้อความ">Send message</button>
+   </form>
+   <p class="note" th="ข้อมูลติดต่อเป็นตัวอย่างสำหรับต้นแบบ">Contact details are placeholders for the prototype.</p>
+  </div>
+ </div>
+</div></div>
+
+<!-- ============ LEGAL ============ -->
+<div class="view" data-view="legal"><div class="wrap legal" style="max-width:860px;padding-bottom:56px">
+ <div class="crumb"><a href="#home" th="หน้าแรก">Home</a> / <span th="ข้อกฎหมาย">Legal</span></div>
+ <h1 th="ความเป็นส่วนตัว ข้อกำหนดการขาย และคุกกี้">Privacy, terms of sale and cookies</h1>
+ <div class="callout" style="margin-bottom:10px"><span>ⓘ</span><span th="ร่างสำหรับต้นแบบรายวิชา ต้องให้นักกฎหมายตรวจก่อนใช้งานจริง">Draft for a course prototype. A lawyer must review before real use.</span></div>
+ <h3 th="1. ประกาศความเป็นส่วนตัว (PDPA)">1. Privacy notice (PDPA)</h3>
+ <p th="ผู้ควบคุมข้อมูล: บริษัท ไอริส โลตัส จำกัด (อยู่ระหว่างจดทะเบียน) ติดต่อเจ้าหน้าที่คุ้มครองข้อมูลส่วนบุคคล: dpo@iris-lotus.example">Data controller: IRIS Lotus Co., Ltd. (registration pending). Data Protection Officer: dpo@iris-lotus.example</p>
+ <ul>
+  <li th="<b>ข้อมูลที่เก็บ:</b> ชื่อร้าน ผู้ติดต่อ เบอร์โทร อีเมล ที่อยู่ เลขผู้เสียภาษี ประวัติคำสั่งซื้อ และข้อมูลการสแกน QR แบบไม่ระบุตัวตน"><b>What we collect:</b> business name, contact person, phone, email, address, tax ID, order history, and anonymous QR scan data.</li>
+  <li th="<b>วัตถุประสงค์และฐานกฎหมาย:</b> ทำสัญญาและจัดส่ง (ฐานสัญญา) ออกใบกำกับภาษี (หน้าที่ตามกฎหมาย) ตรวจสอบคุณภาพล็อต (ประโยชน์โดยชอบด้วยกฎหมาย) ส่งข่าวสาร (ความยินยอม)"><b>Purposes and legal basis:</b> fulfilling orders (contract), tax invoices (legal obligation), lot quality review (legitimate interest), marketing (consent).</li>
+  <li th="<b>ระยะเวลาเก็บ:</b> เอกสารบัญชีและภาษี 5 ปีตามประมวลรัษฎากร ข้อมูลการตลาดจนกว่าจะถอนความยินยอม รายงานปัญหาจากลูกค้า 2 ปี"><b>Retention:</b> accounting and tax records 5 years under the Revenue Code; marketing data until consent is withdrawn; diner reports 2 years.</li>
+  <li th="<b>สิทธิของคุณ:</b> ขอเข้าถึง แก้ไข ลบ โอนย้าย คัดค้าน ระงับการใช้ และถอนความยินยอม และร้องเรียนต่อสำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล (สคส.)"><b>Your rights:</b> access, correction, deletion, portability, objection, restriction and withdrawal of consent, and complaint to the PDPC Office.</li>
+  <li th="<b>การเปิดเผย:</b> เฉพาะบริษัทขนส่ง ผู้ให้บริการรับชำระเงิน และผู้ให้บริการระบบที่มีสัญญาประมวลผลข้อมูล ไม่ขายข้อมูล"><b>Sharing:</b> only with couriers, the payment gateway and system providers under data processing agreements. We never sell data.</li>
+ </ul>
+ <h3 th="2. ข้อกำหนดการขาย">2. Terms of sale</h3>
+ <ul>
+  <li th="ราคาแสดงทั้งก่อนและรวมภาษีมูลค่าเพิ่ม 7% เป็นเงินบาท">Prices are shown before and including 7% VAT, in Thai baht.</li>
+  <li th="แผนรายเดือนยกเลิกได้โดยไม่มีค่าปรับ ก่อนวันตัดรอบ 5 วัน">Monthly plans can be cancelled without penalty up to 5 days before the cycle cut-off.</li>
+  <li th="คืนสินค้าได้ภายใน 7 วัน หากกล่องเสียหายหรือแถบสีผิดปกติก่อนใช้งาน">Returns within 7 days for damaged cartons or strips faulty before use.</li>
+  <li th="แถบสีเป็นตัวบ่งชี้ช่วยตัดสินใจ ไม่ใช่การรับรองความปลอดภัยของอาหาร ร้านค้ายังคงรับผิดชอบสุขอนามัยอาหารตามกฎหมาย">The strip is an indicator to help decisions, not a food-safety certification. Shops remain responsible for food hygiene under the law.</li>
+  <li th="ข้อพิพาทใช้กฎหมายไทย">Thai law applies.</li>
+ </ul>
+ <h3 th="3. คุกกี้">3. Cookies</h3>
+ <p th="คุกกี้ที่จำเป็นใช้เพื่อให้เว็บทำงาน (ตะกร้า ภาษา) คุกกี้วิเคราะห์และการตลาดจะใช้เมื่อคุณยินยอมเท่านั้น เปลี่ยนการตั้งค่าได้ทุกเมื่อ">Necessary cookies keep the site working (cart, language). Analytics and marketing cookies are used only with your consent. Change this any time.</p>
+ <button class="btn o sm" id="cookieAgain" th="ตั้งค่าคุกกี้">Cookie settings</button>
+</div></div>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="cols">
+   <div><span class="logo" style="color:#fff"><svg width="30" height="30"><use href="#lotus"/></svg>IRIS</span><p style="margin-top:12px;max-width:320px" th="เปลี่ยนผลพลอยได้จากใบบัวไทย เป็นบรรจุภัณฑ์อัจฉริยะไร้พลาสติก">Turning Thai lotus-leaf by-products into smart, plastic-free packaging.</p></div>
+   <div><h4 th="สินค้า">Product</h4><a href="#product">Seal Band</a><a href="#pricing" th="ราคา">Pricing</a><a href="#samples" th="ตัวอย่างฟรี">Free samples</a><a href="#where" th="ร้านที่ใช้ IRIS">Where to find</a></div>
+   <div><h4 th="ความเชื่อมั่น">Trust</h4><a href="#science" th="วิธีทำงานและความปลอดภัย">How it works &amp; safety</a><a href="#farmers" th="เกษตรกร GAP">GAP farmers</a><a href="#verify" th="ตรวจสอบซีล">Check a seal</a></div>
+   <div><h4 th="บริษัท">Company</h4><a href="#help" th="ช่วยเหลือและติดต่อ">Help &amp; contact</a><a href="#legal" th="ความเป็นส่วนตัว">Privacy notice</a><a href="#legal" th="ข้อกำหนดการขาย">Terms of sale</a><a href="#account" th="บัญชีธุรกิจ">Business account</a></div>
+  </div>
+  <div class="legalrow">
+   <span th="บริษัท ไอริส โลตัส จำกัด (อยู่ระหว่างจดทะเบียน)">IRIS Lotus Co., Ltd. (registration pending)</span>
+   <span th="เลขประจำตัวผู้เสียภาษี: แสดงหลังจดทะเบียน">Tax ID: shown after registration</span>
+   <span th="ทะเบียนพาณิชย์อิเล็กทรอนิกส์ (DBD): แสดงหลังจดทะเบียน">DBD e-commerce registration: shown after registration</span>
+   <span th="ต้นแบบเว็บไซต์สำหรับรายวิชา ข้อมูลติดต่อและตัวเลขเป็นตัวอย่าง">Course prototype. Contact details and figures are samples.</span>
+  </div>
+ </div>
+</footer>
+
+<div id="cookie" role="dialog" aria-label="Cookie consent">
+ <b th="เว็บไซต์นี้ใช้คุกกี้">This site uses cookies</b>
+ <p class="small" style="margin:6px 0 0" th="เราใช้คุกกี้ที่จำเป็นเพื่อให้เว็บทำงาน และขอความยินยอมก่อนใช้คุกกี้วิเคราะห์และการตลาด ตาม พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล">We use necessary cookies to run the site, and ask before using analytics or marketing cookies, as required by the PDPA.</p>
+ <div id="cprefs">
+  <label><input type="checkbox" checked disabled><span th="จำเป็น (เปิดตลอด)">Necessary (always on)</span></label>
+  <label><input type="checkbox" id="ck1"><span th="วิเคราะห์การใช้งาน">Analytics</span></label>
+  <label><input type="checkbox" id="ck2"><span th="การตลาด">Marketing</span></label>
+ </div>
+ <div class="row"><button class="btn sm" id="ckAll" th="ยอมรับทั้งหมด">Accept all</button><button class="btn sm o" id="ckNec" th="เฉพาะที่จำเป็น">Necessary only</button><button class="btn sm o" id="ckSet" th="ตั้งค่า">Settings</button></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let L='en';const th=()=>L=='th';
+const tx=(e,t)=>th()?t:e;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const ni=n=>Math.round(n).toLocaleString('en-US');
+const PRICE=.91,LOGO=.12,VAT=.07;
+const COL=[['blue','#2f3fb5','Blue','น้ำเงิน','Fresh, sealed','สด ปิดสนิท'],['purple','#6b3fa0','Purple','ม่วง','Eat soon','ควรทานเร็ว'],['green','#9bb23a','Green-yellow','เขียวเหลือง','Do not eat','ห้ามรับประทาน'],['torn','','Torn','ขาด','Opened','ถูกเปิดแล้ว']];
+const DB=window.IRIS_DB||{},LIVE=!!(DB.url&&DB.key);
+async function dbIns(t,row){if(!LIVE)return true;try{const r=await fetch(DB.url.replace(/\/$/,'')+'/rest/v1/'+t,{method:'POST',headers:{apikey:DB.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)});if(!r.ok)console.warn(t,r.status,await r.text());return r.ok}catch(e){console.warn(e);return false}}
+const mkref=p=>p+'-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+const QS=new URLSearchParams(location.search),LOT=(QS.get('lot')||'IR-2612-0417').slice(0,20),SHOP=(QS.get('shop')||'Krua Baan Kitchen · Thonglor').slice(0,80);
+const MSG={err:['Could not send. Please check your connection and try again.','ส่งไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง'],pick:['Tap a number first.','กรุณาเลือกคะแนนก่อน'],
+ qty:['You can change the quantity until 28 Dec.','แก้จำนวนได้ถึง 28 ธ.ค.'],skip:['January restock skipped. No charge.','ข้ามรอบเดือนมกราคมแล้ว ไม่มีค่าใช้จ่าย'],
+ train:['The training kit opens in the live site.','ชุดอบรมจะเปิดในเว็บจริง'],badge:['Badge download is available in the live site.','ดาวน์โหลดป้ายได้ในเว็บจริง'],invite:['Invitation sent by email.','ส่งคำเชิญทางอีเมลแล้ว'],
+ export:['Data request received. We reply within 30 days.','ได้รับคำขอแล้ว จะตอบภายใน 30 วัน'],delete:['Deletion request received. Tax records are kept 5 years by law.','ได้รับคำขอลบแล้ว เอกสารภาษีต้องเก็บ 5 ปีตามกฎหมาย'],
+ cart:['Added to cart.','ใส่ตะกร้าแล้ว'],pdf:['PDF opens in the live site.','เอกสาร PDF จะเปิดในเว็บจริง'],sent:['Message sent. We reply within 1 working day.','ส่งข้อความแล้ว จะตอบภายใน 1 วันทำการ'],
+ thanks:['Thank you. Your answers help the shop.','ขอบคุณ คำตอบของคุณช่วยร้านได้มาก'],cookie:['Cookie choice saved.','บันทึกการตั้งค่าคุกกี้แล้ว'],
+ reply:['Marked as replied.','บันทึกว่าตอบลูกค้าแล้ว']};
+let tt;function toast(k){const e=$('#toast');e.textContent=MSG[k]?MSG[k][th()?1:0]:k;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2800)}
+
+function keyrow(){const h=COL.map(c=>`<div class="key"><i class="${c[0]=='torn'?'torn':''}" style="background:${c[1]}"></i><b>${tx(c[2],c[3])}</b><br>${tx(c[4],c[5])}</div>`).join('');$('#keyrow').innerHTML=h;$('#keyrow2').innerHTML=h}
+const LAB=[['Lead (Pb)','ตะกั่ว','0.02 mg/kg','≤ 1.0'],['Cadmium (Cd)','แคดเมียม','< 0.01 mg/kg','≤ 0.5'],['Arsenic (As)','สารหนู','< 0.01 mg/kg','≤ 1.0'],['Dye migration','การแพร่ของสี','Not detected','None visible'],['Sensor response','ความไวของสี','Shift at 45 min','≤ 60 min'],['Light stability, 72 h','ความเสถียรต่อแสง 72 ชม.','ΔE 2.1','ΔE ≤ 3']];
+function lab(){$('#labRows').innerHTML=LAB.map(r=>`<tr><td>${tx(r[0],r[1])}</td><td>${r[2]}</td><td>${r[3]}</td><td><span class="chip">${tx('Pass','ผ่าน')}</span></td></tr>`).join('')}
+const FARMS=[['Nakhon Pathom','นครปฐม','Khun Prasert','คุณประเสริฐ','12 ponds · GAP to Mar 2028','12 บ่อ · GAP ถึง มี.ค. 2571'],['Suphan Buri','สุพรรณบุรี','Khun Wanida','คุณวนิดา','8 ponds · GAP to Aug 2027','8 บ่อ · GAP ถึง ส.ค. 2570'],['Bueng Kan','บึงกาฬ','Ban Nong Bua group','กลุ่มบ้านหนองบัว','Community group, 15 families','วิสาหกิจชุมชน 15 ครัวเรือน']];
+function farms(){$('#farmCards').innerHTML=FARMS.map(f=>`<div class="card"><div class="ic"><svg><use href="#leaf"/></svg></div><h3>${tx(f[0],f[1])}</h3><p class="mut" style="margin:0">${tx(f[2],f[3])}<br>${tx(f[4],f[5])}</p><span class="ev">${tx('Paid a fair price for a by-product','รับซื้อผลพลอยได้ในราคาเป็นธรรม')}</span></div>`).join('')+`<p class="note" style="grid-column:1/-1">${tx('Farm names are samples for the prototype.','ชื่อฟาร์มเป็นตัวอย่างสำหรับต้นแบบ')}</p>`}
+const SHOPS=[['Krua Baan Kitchen','ครัวบ้าน คิทเช่น','Bangkok','r','Thai home cooking · Thonglor, Asok','อาหารไทยบ้าน ๆ · ทองหล่อ อโศก'],['Salad Factory Lab','สลัด แฟคตอรี่ แล็บ','Bangkok','c','Salads, grain bowls','สลัด ชามธัญพืช'],['Som Tam Nua Nua','ส้มตำนัวนัว','Khon Kaen','r','Som tam, grilled chicken','ส้มตำ ไก่ย่าง'],['Riverside Hotel Bangkok','โรงแรมริเวอร์ไซด์ กรุงเทพ','Bangkok','h','Takeaway and catering','อาหารกลับบ้านและจัดเลี้ยง'],['Lanna Rice Box','ลานนา ไรซ์บ็อกซ์','Chiang Mai','c','Khao soi, rice boxes','ข้าวซอย ข้าวกล่อง'],['Fresh Mart Ngamwongwan','เฟรชมาร์ท งามวงศ์วาน','Nonthaburi','s','Ready meals counter','อาหารพร้อมทาน'],['Andaman Seafood Kitchen','อันดามัน ซีฟู้ด คิทเช่น','Phuket','r','Seafood sets','ชุดอาหารทะเล'],['Cloud Kitchen Rama 9','คลาวด์คิทเช่น พระราม 9','Bangkok','c','6 brands, 1 kitchen','6 แบรนด์ ในครัวเดียว']];
+const TY={r:['Restaurant','ร้านอาหาร'],c:['Cloud kitchen','คลาวด์คิทเช่น'],h:['Hotel','โรงแรม'],s:['Retail store','ร้านค้าปลีก']};
+function shops(){const q=$('#ws').value.trim().toLowerCase(),a=$('#wa').value,t=$('#wt').value;
+ const r=SHOPS.filter(s=>(!a||s[2]==a)&&(!t||s[3]==t)&&(!q||(s[0]+s[1]+s[4]+s[5]).toLowerCase().includes(q)));
+ $('#wcount').textContent=th()?`พบ ${r.length} ร้าน`:`${r.length} shops found`;
+ $('#shops').innerHTML=r.map(s=>`<div class="card"><span class="chip">${tx(TY[s[3]][0],TY[s[3]][1])}</span><h3 style="margin-top:8px">${esc(tx(s[0],s[1]))}</h3><p class="mut small" style="margin:0 0 6px">${esc(tx(s[4],s[5]))}</p><span class="small"><svg width="14" height="14" style="vertical-align:-2px;color:var(--g)"><use href="#pin"/></svg> ${esc(s[2])} · ${tx('Delivery apps and in store','แอปเดลิเวอรีและหน้าร้าน')}</span></div>`).join('')||`<p class="mut">${tx('No shops match. Try another area.','ไม่พบร้าน ลองเลือกพื้นที่อื่น')}</p>`}
+['#ws','#wa','#wt'].forEach(s=>$(s).addEventListener('input',shops));
+
+const AL=[['16 Dec 13:20','Asok','Larb moo','ลาบหมู','12:05','green','Refunded','คืนเงินแล้ว'],['15 Dec 19:05','Asok','Som tam set','ชุดส้มตำ','17:40','green','Open','รอตอบ'],['14 Dec 12:48','Thonglor','Khao man gai','ข้าวมันไก่','12:10','torn','Open','รอตอบ'],['11 Dec 20:15','Ari','Tom yum goong','ต้มยำกุ้ง','19:30','purple','Closed','ปิดแล้ว']];
+function alerts(){$('#alRows').innerHTML=AL.map((a,i)=>{const c=COL.find(x=>x[0]==a[5]);return`<tr><td>${a[0]}</td><td>${a[1]}</td><td>${tx(a[2],a[3])}</td><td>${a[4]}</td><td><span class="chip grey"><i class="${c[0]=='torn'?'torn':''}" style="width:10px;height:14px;border-radius:3px;background:${c[1]};display:inline-block"></i>${tx(c[2],c[3])}</span></td><td>${tx(a[6],a[7])}</td><td>${a[6]=='Open'?`<button class="btn sm o" data-reply="${i}">${tx('Mark replied','ตอบแล้ว')}</button>`:''}</td></tr>`}).join('')}
+$('#alRows').addEventListener('click',e=>{const b=e.target.closest('[data-reply]');if(!b)return;const a=AL[+b.dataset.reply];a[6]='Replied';a[7]='ตอบแล้ว';alerts();toast('reply')});
+const OR=[['IR-24117','17 Dec 2026',25000,'Processing','กำลังเตรียม'],['IR-23880','2 Dec 2026',25000,'Delivered','ส่งแล้ว'],['IR-23511','2 Nov 2026',25000,'Delivered','ส่งแล้ว'],['IR-23090','20 Oct 2026',10000,'Delivered','ส่งแล้ว']];
+function orders(){$('#orRows').innerHTML=OR.map(o=>`<tr><td>${o[0]}</td><td>${o[1]}</td><td>${ni(o[2])}</td><td>${nf(o[2]*PRICE*(1+VAT))}</td><td><span class="chip ${o[3]=='Delivered'?'':'pea'}">${tx(o[3],o[4])}</span></td><td><button class="btn sm o" data-toast="pdf">e-Tax PDF</button></td></tr>`).join('')}
+const CE=[['IR-2612-0417','Nakhon Pathom','นครปฐม','1 Dec 2026'],['IR-2611-0388','Suphan Buri','สุพรรณบุรี','3 Nov 2026'],['IR-2610-0352','Bueng Kan','บึงกาฬ','2 Oct 2026']];
+function certs(){$('#ceRows').innerHTML=CE.map(c=>`<tr><td>${c[0]}</td><td>${tx(c[1],c[2])}</td><td>${c[3]}</td><td><span class="chip">${tx('Pass','ผ่าน')}</span></td><td><button class="btn sm o" data-toast="pdf">PDF</button></td></tr>`).join('')}
+const FB=[['Would choose over foam','เลือกร้านนี้มากกว่ากล่องโฟม',4.4,3.68],['More confident it was fresh','มั่นใจในความสดมากขึ้น',4.3,3.84],['Would recommend the shop','จะแนะนำร้านให้เพื่อน',4.1,3.56]];
+function fb(){$('#fb').innerHTML=FB.map(f=>`<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;font-size:14px"><span>${tx(f[0],f[1])}</span><b>${f[2]} / 5</b></div><div class="gauge"><i style="width:${f[2]/5*100}%"></i></div><span class="tiny mut">${tx('Survey baseline','ค่าจากแบบสำรวจเดิม')} ${f[3]}</span></div>`).join('')}
+
+const stops=[[0,[47,63,181]],[3.5,[107,63,160]],[6,[155,178,58]],[8,[155,178,58]]];
+function mix(h){for(let i=0;i<stops.length-1;i++){const[a,c1]=stops[i],[b,c2]=stops[i+1];if(h<=b){const f=(h-a)/(b-a);return'rgb('+c1.map((c,j)=>Math.round(c+(c2[j]-c)*f)).join(',')+')'}}}
+function demo(){const h=+$('#hrs').value;$('#hv').textContent=h;const c=mix(h);$('#sense').style.background=c;$('#sdot').style.background=c;const s=COL[h<2.5?0:h<5?1:2];$('#slabel').textContent=tx(s[4],s[5])}
+$('#hrs').addEventListener('input',demo);
+
+function calc(){const o=Math.max(0,+$('#opd').value||0),m=Math.max(1,+$('#aov').value||1),b=o*30,per=PRICE*(1+VAT);
+ $('#cMonth').textContent=ni(b*per)+(th()?' บาท':' THB');$('#cBands').textContent=ni(b);$('#cPer').textContent=per.toFixed(2)+(th()?' บาท':' THB');$('#cShare').textContent=(per/m*100).toFixed(2)+'%'}
+['#opd','#aov'].forEach(s=>$(s).addEventListener('input',calc));
+
+const cart={q:25000,size:'std',print:'std'};
+$$('.opts').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;g.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x==b));cart[g.dataset.group]=b.dataset.v;sum()}));
+$$('.thumbs button').forEach(b=>b.onclick=()=>{$('#gmain').src=b.dataset.src;$$('.thumbs button').forEach(x=>x.classList.toggle('on',x==b))});
+$('#addCart').onclick=()=>{cart.q=+$('#pq').value;$('#cq').value=cart.q;sum();toast('cart');location.hash='order'};
+$('#cq').addEventListener('change',()=>{cart.q=+$('#cq').value;sum()});
+function sum(){const q=cart.q,sub=$('#pSub').checked,logo=cart.print=='logo',base=q*PRICE,lg=logo?q*LOGO:0,ship=sub?0:150,st=base+lg+ship,v=st*VAT;
+ $('#sQty').textContent=ni(q);$('#sBase').textContent=nf(base);$('#sLogo').textContent=nf(lg);$('#sShip').textContent=nf(ship);$('#sSub').textContent=nf(st);$('#sVat').textContent=nf(v);$('#sTot').textContent=nf(st+v);
+ $('#sNote').textContent=sub?tx('Charged each month. Cancel any time before cut-off.','เรียกเก็บทุกเดือน ยกเลิกได้ก่อนวันตัดรอบ'):tx('One-time payment.','ชำระครั้งเดียว');
+ $('#cartDesc').textContent=(cart.size=='long'?tx('Long 42 cm','ยาว 42 ซม.'):tx('Standard 30 cm','มาตรฐาน 30 ซม.'))+' · '+(logo?tx('Your logo','โลโก้ร้าน'):tx('IRIS standard print','ลาย IRIS'))}
+['#pSub','#pOne'].forEach(s=>$(s).addEventListener('change',sum));
+$('#tos').addEventListener('change',e=>$('#placeBtn').disabled=!e.target.checked);
+function step(n){$$('[data-step]').forEach(c=>c.hidden=c.dataset.step!=n);$$('[data-st]').forEach(s=>s.classList.toggle('on',+s.dataset.st<=n));
+ if(n==4){const d=$('#odate').value?new Date($('#odate').value+'T00:00'):new Date();$('#oWhen').textContent=d.toLocaleDateString(th()?'th-TH':'en-GB',{day:'numeric',month:'short',year:'numeric'})+', '+$('#otime').selectedOptions[0].textContent;$('#tos').checked=false;$('#placeBtn').disabled=true}
+ scrollTo(0,0)}
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>step(+b.dataset.go)));
+$('#toPay').addEventListener('click',()=>{const miss=['oc','ot','oe','oa'].filter(i=>!$('#'+i).value.trim());
+ let m=miss.length?tx('Please fill in the fields marked *.','กรุณากรอกช่องที่มีเครื่องหมาย *'):'';
+ if(!m&&$('#eCo').checked&&!/^\d{13}$/.test($('#ot').value.trim()))m=tx('The tax ID must be 13 digits.','เลขประจำตัวผู้เสียภาษีต้องมี 13 หลัก');
+ if(!m&&!/^\S+@\S+\.\S+$/.test($('#oe').value.trim()))m=tx('Please check the email address.','กรุณาตรวจสอบอีเมล');
+ $('#oErr').textContent=m;if(m){(miss.length?$('#'+miss[0]):$('#ot')).focus();return}step(3)});
+$('#placeBtn').addEventListener('click',async()=>{const b=$('#placeBtn');b.disabled=true;const q=cart.q,sub=$('#pSub').checked,logo=cart.print=='logo',st=q*PRICE+(logo?q*LOGO:0)+(sub?0:150),ref=mkref('IR');
+ const ok=await dbIns('orders',{ref,plan:sub?'sub':'one',size:cart.size,print:cart.print,qty:q,entity:$('#eCo').checked?'company':'individual',reg_name:$('#oc').value.trim(),tax_id:$('#ot').value.trim(),branch:$('#ob').value.trim()||'00000',invoice_email:$('#oe').value.trim(),address:$('#oa').value.trim(),delivery_date:$('#odate').value||null,time_window:$('#otime').value,payment:$('#pay1').checked?'PromptPay':$('#pay2').checked?'Card':'Credit 30d',subtotal:+st.toFixed(2),vat:+(st*VAT).toFixed(2),total:+(st*(1+VAT)).toFixed(2),lang:L});
+ if(!ok){b.disabled=false;toast('err');return}$('#oRef').textContent=ref;step(4)});
+{const d=new Date();d.setDate(d.getDate()+3);$('#odate').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');$('#odate').min=$('#odate').value}
+
+$('#sampleForm').addEventListener('submit',async e=>{e.preventDefault();const miss=['bn','cn','ph','ad'].filter(i=>!$('#'+i).value.trim());
+ if(miss.length||!$('#pd1').checked){$('#sErr').textContent=miss.length?tx('Please fill in the fields marked *.','กรุณากรอกช่องที่มีเครื่องหมาย *'):tx('Please accept the privacy notice to continue.','กรุณายอมรับประกาศความเป็นส่วนตัวเพื่อดำเนินการต่อ');(miss.length?$('#'+miss[0]):$('#pd1')).focus();return}
+ const ref=mkref('SR'),btn=e.target.querySelector('button[type=submit]');btn.disabled=true;
+ const ok=await dbIns('sample_requests',{ref,business:$('#bn').value.trim(),business_type:$('#bt').selectedOptions[0].textContent,containers:['c1','c2','c3','c4','c5'].filter(i=>$('#'+i).checked).map(i=>$('#'+i).nextElementSibling.textContent).join(', '),orders_per_day:$('#od').selectedOptions[0].textContent,food_type:$('#fd').selectedOptions[0].textContent,contact:$('#cn').value.trim(),phone:$('#ph').value.trim(),line_id:$('#ln').value.trim(),email:$('#em').value.trim(),address:$('#ad').value.trim(),consent_privacy:true,consent_marketing:$('#pd2').checked});
+ if(!ok){btn.disabled=false;toast('err');return}
+ $('#sBox').innerHTML=`<div class="okp"><div class="tick">✓</div><h2>${tx('Request received','ได้รับคำขอแล้ว')}</h2><p class="mut">${tx('We will call you within 1 working day. Reference','เราจะโทรหาภายใน 1 วันทำการ เลขอ้างอิง')} ${ref}</p><a class="btn" href="#science">${tx('Read how it works','อ่านวิธีการทำงาน')}</a></div>`});
+$('#ctForm').addEventListener('submit',async e=>{e.preventDefault();const ok=await dbIns('contact_messages',{email:$('#cmail').value.trim(),message:$('#cmsg').value.trim(),consent_privacy:true});if(!ok){toast('err');return}toast('sent');e.target.reset()});
+
+$('#acctNav').addEventListener('click',e=>{const b=e.target.closest('[data-pane]');if(!b)return;$$('#acctNav button').forEach(x=>x.classList.toggle('on',x==b));$$('.pane').forEach(p=>p.classList.toggle('on',p.dataset.p==b.dataset.pane))});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-toast]');if(b){e.preventDefault();toast(b.dataset.toast)}});
+
+let vc='blue';
+const VR={blue:['#e9ebfb','#2f3fb5','<b>Fresh and unopened.</b><br>The seal is intact and no spoilage gas was detected.','<b>สดและยังไม่ถูกเปิด</b><br>ซีลสมบูรณ์ ไม่พบก๊าซจากอาหารเสีย'],purple:['#f1eaf8','#6b3fa0','<b>Eat soon.</b><br>The food has been on the way a while. Eat it now or refrigerate.','<b>ควรทานเร็ว</b><br>อาหารอยู่ระหว่างทางนานแล้ว ทานทันทีหรือแช่เย็น'],green:['#f1f5dc','#5f6d12','<b>Do not eat.</b><br>The strip detected spoilage gas. Report it below so the shop can help.','<b>ห้ามรับประทาน</b><br>แถบตรวจพบก๊าซจากอาหารเสีย กดแจ้งด้านล่างให้ร้านช่วยเหลือ'],torn:['#eeeeee','#444','<b>The seal was opened.</b><br>The pack may have been opened on the way. Check with the shop before eating.','<b>ซีลถูกเปิดแล้ว</b><br>อาจถูกเปิดระหว่างทาง ติดต่อร้านก่อนรับประทาน']};
+function colors(){$('#colors').innerHTML=COL.map(c=>`<button data-c="${c[0]}" class="${c[0]==vc?'on':''}" aria-pressed="${c[0]==vc}"><i class="${c[0]=='torn'?'torn':''}" style="background:${c[1]}"></i>${tx(c[2],c[3])}</button>`).join('');const r=VR[vc];$('#vres').style.background=r[0];$('#vres').style.borderLeft='5px solid '+r[1];$('#vres').innerHTML=th()?r[3]:r[2]}
+const logged=new Set();$('#colors').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;vc=b.dataset.c;colors();if(!logged.has(vc)){logged.add(vc);dbIns('scans',{lot:LOT,shop:SHOP,colour:vc})}});
+$$('.stars').forEach(s=>{s.innerHTML=[1,2,3,4,5].map(n=>`<button type="button" aria-label="${n}">${n}</button>`).join('');s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;s.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b))})});
+$('#srvBtn').onclick=async()=>{const a=[1,2,3].map(n=>{const o=$('.stars[data-q="'+n+'"] button.on');return o?+o.textContent:null});if(a.every(x=>x==null)){toast('pick');return}if(!await dbIns('survey_answers',{lot:LOT,shop:SHOP,q1:a[0],q2:a[1],q3:a[2]})){toast('err');return}$('#srv').innerHTML=`<b>${tx('Thank you!','ขอบคุณ!')}</b><br><span class="small mut">${tx('Your answers help the shop and IRIS improve.','คำตอบของคุณช่วยให้ร้านและ IRIS พัฒนาได้')}</span>`;toast('thanks')};
+$('#repBtn').onclick=()=>{$('#repForm').classList.remove('hidden');$('#repBtn').classList.add('hidden');$('#rp').focus()};
+$('#repForm').addEventListener('submit',async e=>{e.preventDefault();if($('#rpp').value&&!$('#rpc').checked){$('#rpc').focus();return}const o=$('#rp').selectedOptions[0];if(!await dbIns('diner_reports',{lot:LOT,shop:SHOP,problem:o.dataset.en||o.textContent,colour:vc,phone:$('#rpp').value.trim()||null,consent_phone:$('#rpc').checked})){toast('err');return}$('#repForm').classList.add('hidden');$('#repOk').classList.remove('hidden')});
+
+const els=$$('[th]');els.forEach(e=>e.dataset.en=e.innerHTML);
+function render(){keyrow();lab();farms();shops();alerts();orders();certs();fb();demo();calc();sum();colors();$$('.svgt').forEach(t=>t.textContent=t.dataset[L])}
+function setLang(l){L=l;document.documentElement.lang=l;els.forEach(e=>e.innerHTML=l=='th'?e.getAttribute('th'):e.dataset.en);$('#en').classList.toggle('on',l=='en');$('#th').classList.toggle('on',l=='th');$('#en').setAttribute('aria-pressed',l=='en');$('#th').setAttribute('aria-pressed',l=='th');render();try{localStorage.setItem('iris-lang',l)}catch(e){}}
+$('#en').onclick=()=>setLang('en');$('#th').onclick=()=>setLang('th');
+
+const views=$$('.view').map(v=>v.dataset.view);
+function route(){const h=location.hash.slice(1)||'home';if(!views.includes(h))return;$$('.view').forEach(v=>v.classList.toggle('on',v.dataset.view==h));$$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav==h));$('#mnav').classList.remove('open');scrollTo(0,0)}
+addEventListener('hashchange',route);
+$('#burger').onclick=()=>{const o=$('#mnav').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
+
+function ck(v){try{localStorage.setItem('iris-cookie',v)}catch(e){}$('#cookie').classList.remove('on');toast('cookie')}
+$('#ckAll').onclick=()=>ck('all');$('#ckNec').onclick=()=>ck('nec');
+$('#ckSet').onclick=()=>{if($('#cprefs').classList.contains('on'))ck(($('#ck1').checked?'a':'')+($('#ck2').checked?'m':'')||'nec');else{$('#cprefs').classList.add('on');$('#ckSet').textContent=tx('Save choice','บันทึก')}};
+$('#cookieAgain').onclick=()=>$('#cookie').classList.add('on');
+let saw=null;try{saw=localStorage.getItem('iris-cookie')}catch(e){}
+if(!saw&&!/nocookie/.test(location.search))$('#cookie').classList.add('on');
+
+let saved='en';try{saved=localStorage.getItem('iris-lang')||'en'}catch(e){}
+if(/[?&]lang=th/.test(location.search))saved='th';
+route();setLang(saved);
+}
+</script>
+</body>
+</html>

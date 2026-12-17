@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IRIS back office prototype</title>
+<meta name="claude:search" content="A clickable back-office prototype for IRIS, the maker of a lotus-leaf smart seal band. Staff sign in with two-step verification and manage orders, business customers, sample leads, production lots and lab QA, farms, stock, diner freshness alerts, survey insights, personal-data requests and user roles. Clean admin dashboard in green and white with English and Thai.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--g:#1d5c3b;--g7:#164a2f;--g1:#eaf3ec;--g0:#f5f8f6;--navy:#15233f;--pea:#2f3fb5;--pur:#6b3fa0;--yel:#9bb23a;--red:#b23b2a;--amb:#a86b00;--ink:#17211b;--mut:#5a665e;--line:#dfe6e1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--g0);color:var(--ink);font:15px/1.5 Inter,"IBM Plex Sans Thai",system-ui,sans-serif}
+html[lang=th] body{font-family:"IBM Plex Sans Thai",Inter,sans-serif}
+h1{font-size:24px;margin:0 0 4px;color:var(--navy)}
+h2{font-size:17px;margin:0 0 12px;color:var(--navy)}
+p{margin:0 0 10px}
+a{color:var(--g)}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--pea);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 14px;border-radius:9px;border:1.5px solid var(--g);background:var(--g);color:#fff;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--g7)}
+.btn.o{background:#fff;color:var(--g)}.btn.o:hover{background:var(--g1)}
+.btn.r{background:#fff;color:var(--red);border-color:#e3b9b2}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn.lg{min-height:46px;width:100%;font-size:15px}
+.inp{width:100%;min-height:42px;border:1px solid #c3cfc6;border-radius:9px;padding:8px 11px;font-size:16px;background:#fff}
+.mut{color:var(--mut)}.small{font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:600;background:#eef1ef;color:#46514a;white-space:nowrap}
+.ok{background:#e3f3e7;color:#17703a}.warn{background:#fbf0d9;color:#8a5a00}.bad{background:#f8e3df;color:#9b2f1f}.info{background:#e9ebfb;color:var(--pea)}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;margin-bottom:16px}
+.kpi .v{font-size:26px;font-weight:700;color:var(--navy);line-height:1.2;margin:4px 0}
+.bar{height:8px;border-radius:4px;background:var(--g1);overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--g)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12.5px;color:var(--mut);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+.top{display:flex;align-items:center;gap:14px;height:58px;padding:0 18px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--g);font-size:19px;letter-spacing:.04em;text-decoration:none}
+.logo small{font-size:11px;font-weight:600;color:var(--mut);letter-spacing:0;border-left:1px solid var(--line);padding-left:8px;margin-left:2px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:2px}
+.lang button{border:0;background:none;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--mut);cursor:pointer;min-height:30px}
+.lang button.on{background:var(--g);color:#fff}
+.who{display:flex;align-items:center;gap:8px;font-size:13px}
+.av{width:32px;height:32px;border-radius:50%;background:var(--g1);color:var(--g);display:grid;place-items:center;font-weight:700}
+.shell{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 58px)}
+.side{background:#fff;border-right:1px solid var(--line);padding:12px 10px}
+.side a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:9px;color:var(--ink);text-decoration:none;font-weight:500;font-size:14.5px}
+.side a.on{background:var(--g1);color:var(--g);font-weight:700}
+.side .grp{font-size:11.5px;color:var(--mut);font-weight:600;padding:12px 12px 4px}
+.side .n{background:var(--red);color:#fff;border-radius:999px;font-size:11px;padding:0 7px;font-weight:700}
+main{padding:22px 26px 50px;max-width:1320px}
+.head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;min-height:34px}
+.filters button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chart{display:flex;align-items:flex-end;gap:12px;height:190px;padding:10px 4px 0;position:relative}
+.chart .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--mut)}
+.chart .col i{display:block;width:70%;background:var(--g);border-radius:5px 5px 0 0}
+.chart .col i.cur{background:var(--pea)}
+.chart .be{position:absolute;left:0;right:0;border-top:2px dashed var(--red)}
+.chart .be span{position:absolute;left:0;top:-20px;font-size:12px;color:var(--red);background:#fff;padding:0 4px}
+.kan{display:grid;grid-template-columns:repeat(4,minmax(210px,1fr));gap:12px;overflow-x:auto}
+.kan .colk{background:#eef2ef;border-radius:12px;padding:10px}
+.kan .colk h3{font-size:13px;margin:2px 4px 10px;color:var(--navy);display:flex;justify-content:space-between}
+.kc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;font-size:13.5px}
+.kc b{display:block;color:var(--navy)}
+.sw{display:inline-block;width:10px;height:14px;border-radius:3px;vertical-align:-2px}
+.torn{background:repeating-linear-gradient(90deg,#888 0 3px,transparent 3px 5px)}
+.note{font-size:12.5px;color:var(--mut);margin-top:10px}
+.callout{display:flex;gap:10px;background:#fff8e8;border:1px solid #f0dfb5;border-radius:10px;padding:12px 14px;font-size:13.5px;color:#4d3d12;margin-bottom:14px}
+.view{display:none}.view.on{display:block}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,#eaf3ec,#fff)}
+#login .card{width:min(100%,400px);padding:28px}
+#login label{display:block;font-weight:600;font-size:13.5px;margin:12px 0 5px;color:var(--navy)}
+.otp{display:flex;gap:8px}.otp input{text-align:center;font-size:20px;font-weight:700}
+#app{display:none}
+body.in #login{display:none}body.in #app{display:block}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,120px);background:var(--navy);color:#fff;padding:11px 18px;border-radius:10px;font-size:14px;transition:transform .3s;z-index:50;max-width:90vw}
+#toast.on{transform:translate(-50%,0)}
+.burger{display:none}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.side{display:none;position:fixed;top:58px;left:0;bottom:0;width:250px;z-index:30;overflow:auto;box-shadow:10px 0 30px rgba(0,0,0,.15)}.side.open{display:block}.burger{display:grid}main{padding:16px}.who span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script src="../config.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lotus" viewBox="0 0 40 40"><path d="M20 6c4 4 6 9 6 14s-2 9-6 12c-4-3-6-7-6-12s2-10 6-14z" fill="currentColor"/><path d="M7 15c5 0 9 3 11 8 1 3 1 6 2 9-6-1-11-4-13-9-1-3-1-5 0-8zM33 15c-5 0-9 3-11 8-1 3-1 6-2 9 6-1 11-4 13-9 1-3 1-5 0-8z" fill="currentColor" opacity=".7"/></symbol></svg>
+
+<!-- LOGIN -->
+<div id="login">
+ <div class="card">
+  <span class="logo"><svg width="30" height="30"><use href="#lotus"/></svg>IRIS<small th="ระบบหลังบ้าน">Back office</small></span>
+  <div id="l1">
+   <h1 style="margin-top:18px" th="เข้าสู่ระบบ">Sign in</h1>
+   <p class="mut small" th="สำหรับพนักงาน IRIS เท่านั้น ทุกการเข้าใช้งานถูกบันทึก">IRIS staff only. Every sign-in is logged.</p>
+   <label for="lu" th="อีเมลบริษัท">Work email</label><input class="inp" id="lu" type="email" value="napa@iris-lotus.example" autocomplete="username">
+   <label for="lp" th="รหัสผ่าน">Password</label><input class="inp" id="lp" type="password" value="prototype-demo" autocomplete="current-password">
+   <button class="btn lg" style="margin-top:18px" id="go1" th="ถัดไป">Continue</button>
+  </div>
+  <div id="l2" hidden>
+   <h1 style="margin-top:18px" th="ยืนยันตัวตน 2 ขั้นตอน">Two-step verification</h1>
+   <p class="mut small" th="กรอกรหัส 6 หลักจากแอปยืนยันตัวตน">Enter the 6-digit code from your authenticator app.</p>
+   <div class="otp" id="otp"></div>
+   <button class="btn lg" style="margin-top:18px" id="go2" th="เข้าสู่ระบบ">Sign in</button>
+  </div>
+  <p class="small" id="lErr" style="color:var(--red)" role="alert"></p><p class="note" id="lNote" th="ต้นแบบ: กดปุ่มเพื่อเข้าระบบได้เลย ไม่มีการตรวจรหัสจริง">Prototype: press the buttons to enter. No real credentials are checked.</p>
+ </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+ <div class="top">
+  <button class="btn o burger" id="burger" aria-label="Menu" style="width:38px;padding:0">☰</button>
+  <a class="logo" href="#dashboard"><svg width="28" height="28"><use href="#lotus"/></svg>IRIS<small th="ระบบหลังบ้าน">Back office</small></a>
+  <span style="flex:1"></span>
+  <div class="lang" role="group" aria-label="Language"><button id="en" class="on">EN</button><button id="th">ไทย</button></div>
+  <label class="small" style="display:flex;gap:6px;align-items:center;white-space:nowrap" id="sampWrap" hidden><input type="checkbox" id="samp"><span th="แสดงข้อมูลตัวอย่าง">Show sample data</span></label><div class="who"><div class="av" id="whoA">N</div><span><span id="whoN">Napa S.</span> · <span th="ผู้ดูแลระบบ">Admin</span></span></div>
+  <button class="btn o" id="out" th="ออกจากระบบ">Sign out</button>
+ </div>
+ <div class="shell">
+  <nav class="side" id="side" aria-label="Back office">
+   <div class="grp" th="ภาพรวม">Overview</div>
+   <a href="#dashboard" data-nav="dashboard" th="แดชบอร์ด">Dashboard</a>
+   <div class="grp" th="การขาย">Sales</div>
+   <a href="#orders" data-nav="orders"><span th="คำสั่งซื้อ">Orders</span><span class="n" id="nOrd"></span></a>
+   <a href="#customers" data-nav="customers" th="ลูกค้าธุรกิจ">Business customers</a>
+   <a href="#leads" data-nav="leads"><span th="คำขอตัวอย่าง">Sample leads</span><span class="n" id="nLead"></span></a>
+   <div class="grp" th="การผลิตและคุณภาพ">Production &amp; quality</div>
+   <a href="#lots" data-nav="lots"><span th="ล็อตและผลแล็บ">Lots &amp; lab QA</span><span class="n" id="nLot"></span></a>
+   <a href="#farms" data-nav="farms" th="ฟาร์มผู้จัดหา">Supplier farms</a>
+   <a href="#stock" data-nav="stock" th="คลังสินค้า">Stock</a>
+   <div class="grp" th="ลูกค้าปลายทาง">Diners</div>
+   <a href="#alerts" data-nav="alerts"><span th="แจ้งเตือนและข้อร้องเรียน">Alerts &amp; complaints</span><span class="n" id="nAl"></span></a>
+   <a href="#insights" data-nav="insights" th="ข้อมูลเชิงลึก">Insights</a>
+   <div class="grp" th="การกำกับดูแล">Governance</div>
+   <a href="#pdpa" data-nav="pdpa"><span>PDPA</span><span class="n" id="nDsr"></span></a>
+   <a href="#users" data-nav="users" th="ผู้ใช้และบันทึกการใช้งาน">Users &amp; audit log</a>
+  </nav>
+  <main id="main">
+
+   <!-- DASHBOARD -->
+   <section class="view" data-view="dashboard">
+    <div class="head"><div><h1 th="แดชบอร์ด">Dashboard</h1><span class="mut" th="ธันวาคม 2026 ถึงวันที่ 17">December 2026, month to date</span></div></div>
+    <div id="liveBox"></div><div class="kpis" id="kpis"></div>
+    <div class="grid g2">
+     <div class="card"><h2 th="ซีลที่ส่งต่อเดือน เทียบจุดคุ้มทุน">Bands shipped per month vs break-even</h2><div class="chart" id="chart"></div><p class="note" th="จุดคุ้มทุน 51,724 ชิ้น/เดือน ตามแผนการเงิน · ธ.ค. คือคาดการณ์ทั้งเดือน">Break-even 51,724 bands/month from the financial plan · Dec is the full-month forecast.</p></div>
+     <div class="card"><h2 th="งานที่ต้องทำวันนี้">Needs attention today</h2><div id="todo"></div></div>
+    </div>
+    <p class="note" th="ตัวเลขทั้งหมดเป็นข้อมูลตัวอย่างสำหรับต้นแบบ">All figures are sample data for the prototype.</p>
+   </section>
+
+   <!-- ORDERS -->
+   <section class="view" data-view="orders">
+    <div class="head"><div><h1 th="คำสั่งซื้อ">Orders</h1><span class="mut" th="ทุกคำสั่งซื้อออกใบกำกับภาษีอิเล็กทรอนิกส์เมื่อชำระเงินแล้ว">Every paid order issues an e-Tax invoice.</span></div><input class="inp" id="oq" type="search" placeholder="Search order / customer" style="max-width:260px" aria-label="Search orders"></div>
+    <div class="filters" id="ofil"></div>
+    <div class="card"><div class="scroll"><table><thead><tr><th th="เลขที่">Order</th><th th="ลูกค้า">Customer</th><th th="แผน">Plan</th><th th="จำนวน">Qty</th><th th="ยอดรวม VAT">Total incl. VAT</th><th th="ชำระเงิน">Payment</th><th>e-Tax</th><th th="สถานะ">Status</th><th></th></tr></thead><tbody id="oRows"></tbody></table></div></div>
+   </section>
+
+   <!-- CUSTOMERS -->
+   <section class="view" data-view="customers">
+    <div class="head"><div><h1 th="ลูกค้าธุรกิจ">Business customers</h1><span class="mut" th="สุขภาพบัญชีดูจากอัตราการสแกนและการแจ้งเตือน">Account health uses scan rate and alerts.</span></div></div>
+    <div class="card"><div class="scroll"><table><thead><tr><th th="ลูกค้า">Customer</th><th th="กลุ่ม">Segment</th><th th="แผน/เดือน">Plan / month</th><th th="รายได้/เดือน (ก่อน VAT)">MRR (ex VAT)</th><th th="อัตราสแกน">Scan rate</th><th th="แจ้งเตือน 30 วัน">Alerts 30d</th><th th="สุขภาพ">Health</th><th th="ยินยอมการตลาด">Marketing consent</th></tr></thead><tbody id="cRows"></tbody></table></div></div>
+   </section>
+
+   <!-- LEADS -->
+   <section class="view" data-view="leads">
+    <div class="head"><div><h1 th="คำขอตัวอย่าง">Sample leads</h1><span class="mut" th="เป้าหมาย: โทรกลับภายใน 1 วันทำการ ส่งตัวอย่างใน 3 วัน">Target: call back within 1 working day, samples out in 3 days.</span></div></div>
+    <div class="kan" id="kan"></div><div class="card" id="msgBox" style="margin-top:16px" hidden><h2 th="ข้อความจากหน้าติดต่อเรา">Messages from the contact form</h2><div class="scroll"><table><thead><tr><th th="เวลา">Time</th><th th="อีเมล / โทร">Email / phone</th><th th="ข้อความ">Message</th></tr></thead><tbody id="mRows"></tbody></table></div></div>
+   </section>
+
+   <!-- LOTS -->
+   <section class="view" data-view="lots">
+    <div class="head"><div><h1 th="ล็อตและผลแล็บ">Lots &amp; lab QA</h1><span class="mut" th="ปล่อยล็อตได้เมื่อผ่านทุกการทดสอบเท่านั้น">A lot can only be released when every test passes.</span></div></div>
+    <div class="card"><div class="scroll"><table><thead><tr><th th="ล็อต">Lot</th><th th="ฟาร์ม">Farm</th><th th="จำนวน">Qty</th><th>Pb</th><th>Cd</th><th>As</th><th th="การแพร่สี">Migration</th><th th="ความไวสี">Sensor</th><th th="แสง/ความร้อน">Light/heat</th><th th="สถานะ">Status</th><th></th></tr></thead><tbody id="lRows"></tbody></table></div>
+     <p class="note" th="เกณฑ์ตัวอย่าง: Pb ≤ 1.0, Cd ≤ 0.5, As ≤ 1.0 mg/kg · ความไวสีเปลี่ยนภายใน 60 นาที · ΔE หลังแสง 72 ชม. ≤ 3 · ต้องยืนยันกับแล็บ ISO/IEC 17025">Sample limits: Pb ≤ 1.0, Cd ≤ 0.5, As ≤ 1.0 mg/kg · sensor shift ≤ 60 min · ΔE after 72 h light ≤ 3 · to be confirmed with an ISO/IEC 17025 lab.</p></div>
+   </section>
+
+   <!-- FARMS -->
+   <section class="view" data-view="farms">
+    <div class="head"><div><h1 th="ฟาร์มผู้จัดหา">Supplier farms</h1><span class="mut" th="ประเมินด้วยแบบสอบถาม 37 ข้อ และต้องมีใบรับรอง GAP ที่ยังไม่หมดอายุ">Vetted with the 37-question audit; a valid GAP certificate is required.</span></div></div>
+    <div class="card"><div class="scroll"><table><thead><tr><th th="ฟาร์ม">Farm</th><th th="จังหวัด">Province</th><th th="ประเภทบ่อ">Pond type</th><th th="GAP หมดอายุ">GAP expires</th><th th="คะแนนประเมิน">Audit score</th><th th="ใบบัว/เดือน (กก.)">Leaf / month (kg)</th><th th="สถานะ">Status</th></tr></thead><tbody id="fRows"></tbody></table></div></div>
+   </section>
+
+   <!-- STOCK -->
+   <section class="view" data-view="stock">
+    <div class="head"><div><h1 th="คลังสินค้า">Stock</h1><span class="mut" th="เก็บซีลในกล่องทึบแสง ไม่เกิน 30°C ใช้ก่อนหมดอายุก่อน (FEFO)">Bands stored light-proof under 30°C, first-expiry-first-out.</span></div></div>
+    <div class="card"><div class="scroll"><table><thead><tr><th th="รายการ">Item</th><th th="คงเหลือ">On hand</th><th th="จุดสั่งซื้อ">Reorder point</th><th th="ระดับ">Level</th><th th="หมดอายุเร็วสุด">Earliest expiry</th><th></th></tr></thead><tbody id="sRows"></tbody></table></div></div>
+   </section>
+
+   <!-- ALERTS -->
+   <section class="view" data-view="alerts">
+    <div class="head"><div><h1 th="แจ้งเตือนและข้อร้องเรียน">Alerts &amp; complaints</h1><span class="mut" th="รายงานจากลูกค้าที่สแกน QR · ต้องปิดเรื่องภายใน 24 ชั่วโมง">Reports from diners who scanned · close within 24 hours.</span></div></div>
+    <div class="callout" id="lotWarn"></div>
+    <div class="card"><div class="scroll"><table><thead><tr><th th="เวลา">Time</th><th th="ร้าน / สาขา">Shop / branch</th><th th="ล็อต">Lot</th><th th="สี">Strip</th><th th="ประเภท">Type</th><th th="เหลือเวลา">Time left</th><th th="ผู้รับผิดชอบ">Owner</th><th th="สถานะ">Status</th><th></th></tr></thead><tbody id="aRows"></tbody></table></div></div>
+   </section>
+
+   <!-- INSIGHTS -->
+   <section class="view" data-view="insights">
+    <div class="head"><div><h1 th="ข้อมูลเชิงลึก">Insights</h1><span class="mut" th="เทียบผลหลังเปิดตัวกับแบบสำรวจเดิม (n = 465)">Live results against our pre-launch survey (n = 465).</span></div></div>
+    <div class="grid g2">
+     <div class="card"><h2 th="ความตั้งใจซื้อและแนะนำ (Y1)">Purchase &amp; recommendation intention (Y1)</h2><div id="y1"></div><p class="note" th="สด: คำถาม 3 ข้อหลังสแกน n = 1,912 (ตัวอย่าง)">Live: 3 questions after scanning, n = 1,912 (sample).</p></div>
+     <div class="card"><h2 th="สถานะสีจากการสแกน 30 วัน">Strip colour at scan, last 30 days</h2><div id="scanc"></div><p class="note" th="สแกนทั้งหมด 34,820 ครั้ง (ตัวอย่าง)">34,820 scans (sample).</p></div>
+     <div class="card"><h2 th="อุปสรรคการซื้อจากแบบสำรวจ (Q16)">Purchase barriers from survey (Q16)</h2><div id="bar16"></div><p class="note" th="n = 165 · ตอบได้หลายข้อ">n = 165 · multiple answers allowed.</p></div>
+     <div class="card"><h2 th="ปัจจัยที่สำคัญที่สุด (Q15)">Most important factor (Q15)</h2><div id="bar15"></div><p class="note">n = 165</p></div>
+    </div>
+   </section>
+
+   <!-- PDPA -->
+   <section class="view" data-view="pdpa">
+    <div class="head"><div><h1 th="การคุ้มครองข้อมูลส่วนบุคคล (PDPA)">Personal data (PDPA)</h1><span class="mut" th="ตอบคำขอเจ้าของข้อมูลภายใน 30 วัน · แจ้งเหตุละเมิดต่อ สคส. ภายใน 72 ชั่วโมง">Answer data requests within 30 days · report breaches to the PDPC within 72 hours.</span></div></div>
+    <div class="grid g2">
+     <div class="card"><h2 th="คำขอของเจ้าของข้อมูล">Data subject requests</h2><div class="scroll"><table><thead><tr><th th="เลขที่">Ref</th><th th="ประเภท">Type</th><th th="ผู้ขอ">From</th><th th="ครบกำหนด">Due</th><th th="สถานะ">Status</th><th></th></tr></thead><tbody id="dRows"></tbody></table></div></div>
+     <div class="card"><h2 th="บันทึกความยินยอม">Consent records</h2><div class="scroll"><table><thead><tr><th th="วัตถุประสงค์">Purpose</th><th th="ฐานกฎหมาย">Legal basis</th><th th="ยินยอม">Opted in</th><th th="ถอน">Withdrawn</th></tr></thead><tbody id="consRows"></tbody></table></div></div>
+     <div class="card"><h2 th="ระยะเวลาเก็บข้อมูล">Retention schedule</h2><div class="scroll"><table><tbody id="retRows"></tbody></table></div></div>
+     <div class="card"><h2 th="บันทึกเหตุละเมิดข้อมูล">Breach log</h2><p class="mut" th="ไม่มีเหตุการณ์ใน 12 เดือน · ทดสอบแผนรับมือล่าสุด 3 ธ.ค. 2026">No incidents in the last 12 months · response plan last tested 3 Dec 2026.</p><button class="btn r" data-toast="breach" th="บันทึกเหตุการณ์ใหม่">Log an incident</button></div>
+    </div>
+   </section>
+
+   <!-- USERS -->
+   <section class="view" data-view="users">
+    <div class="head"><div><h1 th="ผู้ใช้และบันทึกการใช้งาน">Users &amp; audit log</h1><span class="mut" th="ให้สิทธิ์เท่าที่จำเป็นตามหน้าที่ · ทุกคนต้องใช้การยืนยัน 2 ขั้นตอน">Least-privilege roles · two-step verification required for everyone.</span></div><button class="btn" data-toast="invite" th="เพิ่มผู้ใช้">Add user</button></div>
+    <div class="grid g2">
+     <div class="card"><h2 th="ผู้ใช้">Users</h2><div class="scroll"><table><thead><tr><th th="ชื่อ">Name</th><th th="บทบาท">Role</th><th th="เข้าถึง">Access</th><th>2FA</th></tr></thead><tbody id="uRows"></tbody></table></div></div>
+     <div class="card"><h2 th="บันทึกการใช้งานล่าสุด">Recent activity</h2><div class="scroll"><table><tbody id="logRows"></tbody></table></div><p class="note" th="เก็บบันทึกการใช้งานอย่างน้อย 90 วัน ตาม พ.ร.บ.คอมพิวเตอร์">Logs kept at least 90 days under the Computer Crime Act.</p></div>
+    </div>
+   </section>
+  </main>
+ </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let L='en';const th=()=>L=='th',tx=(e,t)=>th()?t:e;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),ni=n=>Math.round(n).toLocaleString('en-US');
+const PRICE=.91,COGS=.33,BE=51724;
+const MSG={fail:['Could not reach the database. Try again.','เชื่อมต่อฐานข้อมูลไม่ได้ ลองอีกครั้ง'],bad:['Wrong email or password, or this account is not IRIS staff.','อีเมลหรือรหัสผ่านไม่ถูกต้อง หรือบัญชีนี้ไม่ใช่พนักงาน IRIS'],breach:['Incident form opens. The PDPC must be told within 72 hours.','เปิดแบบฟอร์มแล้ว ต้องแจ้ง สคส. ภายใน 72 ชั่วโมง'],invite:['Invite sent. The new user must set up 2FA on first sign-in.','ส่งคำเชิญแล้ว ผู้ใช้ใหม่ต้องตั้งค่า 2FA เมื่อเข้าระบบครั้งแรก'],po:['Purchase request created.','สร้างใบขอซื้อแล้ว'],cant:['Cannot release: not every test has passed.','ปล่อยล็อตไม่ได้ ยังมีการทดสอบที่ไม่ผ่าน'],saved:['Saved.','บันทึกแล้ว'],hold:['Lot put on hold. Shops using it get a notice.','ระงับล็อตแล้ว ร้านที่ใช้ล็อตนี้จะได้รับแจ้ง']};
+let tt;function toast(k){const e=$('#toast');e.textContent=MSG[k]?MSG[k][th()?1:0]:k;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2800)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-toast]');if(b){e.preventDefault();toast(b.dataset.toast)}});
+
+/* ---- data ---- */
+const ST=[['new','New','ใหม่','info'],['paid','Paid','ชำระแล้ว','ok'],['packing','Packing','กำลังแพ็ก','warn'],['shipped','Shipped','จัดส่งแล้ว','info'],['delivered','Delivered','ส่งถึงแล้ว','ok']];
+const ORD=[['IR-24117','Krua Baan Kitchen','sub',25000,'PromptPay','paid'],['IR-24116','Salad Factory Lab','sub',50000,'Credit 30d','packing'],['IR-24115','Riverside Hotel Bangkok','one',10000,'Card','new'],['IR-24114','Cloud Kitchen Rama 9','sub',100000,'Credit 30d','shipped'],['IR-24113','Lanna Rice Box','sub',10000,'PromptPay','delivered'],['IR-24112','Som Tam Nua Nua','one',5000,'Transfer','new'],['IR-24111','Andaman Seafood Kitchen','sub',25000,'PromptPay','delivered']];
+const CUS=[['Krua Baan Kitchen','Restaurant chain','เครือร้านอาหาร',25000,6.1,4,1],['Cloud Kitchen Rama 9','Cloud kitchen','คลาวด์คิทเช่น',100000,3.2,9,1],['Salad Factory Lab','Cloud kitchen','คลาวด์คิทเช่น',50000,7.4,1,1],['Riverside Hotel Bangkok','Hotel','โรงแรม',10000,11.8,0,0],['Lanna Rice Box','Cloud kitchen','คลาวด์คิทเช่น',10000,4.9,2,1],['Andaman Seafood Kitchen','Restaurant','ร้านอาหาร',25000,5.5,6,0]];
+const LEADS=[['Baan Suan Café','Restaurant','Bangkok',' 100–500','new','2h'],['Thonglor Poké','Cloud kitchen','Bangkok','500–2,000','new','5h'],['Chiang Mai Grill House','Restaurant','Chiang Mai','100–500','contacted','1d'],['Sukhumvit Suites','Hotel','Bangkok','Under 100','trial','4d'],['Hat Yai Dim Sum','Restaurant','Songkhla','500–2,000','trial','6d'],['Pak Kret Packaging','Wholesaler','Nonthaburi','2,000+','won','—']];
+const LS=[['new','New request','คำขอใหม่'],['contacted','Contacted','ติดต่อแล้ว'],['trial','In trial','กำลังทดลอง'],['won','Won','ปิดการขาย']];
+const LOTS=[['IR-2612-0421','Nakhon Pathom',60000,[.03,.01,.01,1,40,2.0],'testing'],['IR-2612-0417','Nakhon Pathom',80000,[.02,.005,.005,1,45,2.1],'released'],['IR-2612-0409','Suphan Buri',50000,[.04,.01,.02,1,72,2.4],'testing'],['IR-2611-0388','Suphan Buri',80000,[.02,.01,.01,1,48,2.6],'released'],['IR-2611-0371','Bueng Kan',40000,[1.4,.02,.03,1,50,2.2],'hold']];
+const LIM=[1,.5,1];
+const FARMS=[['Prasert Lotus Farm','Nakhon Pathom','นครปฐม','Cultivated','2028-03-14',34,1800],['Wanida Lotus Ponds','Suphan Buri','สุพรรณบุรี','Cultivated','2027-08-02',33,1200],['Ban Nong Bua group','Bueng Kan','บึงกาฬ','Community pond','2027-02-20',31,900],['Bang Len Lotus','Nakhon Pathom','นครปฐม','Cultivated','2026-12-30',29,600]];
+const STOCK=[['Seal Band, standard (cartons of 1,000)','ซีลมาตรฐาน (กล่องละ 1,000)',412000,150000,'Jun 2027'],['Seal Band, long','ซีลแบบยาว',38000,40000,'May 2027'],['Logo-print bands (WIP)','ซีลพิมพ์โลโก้ (ระหว่างผลิต)',25000,0,'—'],['Raw lotus leaf (kg)','ใบบัวดิบ (กก.)',2100,1500,'Jan 2027'],['Butterfly pea extract (L)','สารสกัดอัญชัน (ลิตร)',46,60,'Mar 2027'],['Light-proof cartons','กล่องทึบแสง',900,500,'—']];
+const AL=[['17 Dec 10:40','Andaman Seafood · Patong','IR-2611-0388','green','Spoilage','กลิ่นเสีย',6,'Ploy','open'],['17 Dec 09:12','Krua Baan · Asok','IR-2611-0388','green','Spoilage','กลิ่นเสีย',4,'—','open'],['16 Dec 21:05','Cloud Kitchen Rama 9','IR-2611-0388','green','Spoilage','กลิ่นเสีย',-2,'Arthit','open'],['16 Dec 13:20','Krua Baan · Asok','IR-2612-0417','green','Spoilage','กลิ่นเสีย',0,'Ploy','closed'],['14 Dec 12:48','Krua Baan · Thonglor','IR-2612-0417','torn','Opened','ถูกเปิด',0,'Ploy','closed']];
+const COL={green:['#9bb23a','Green-yellow','เขียวเหลือง'],torn:['','Torn','ขาด'],blue:['#2f3fb5','Blue','น้ำเงิน'],purple:['#6b3fa0','Purple','ม่วง']};
+const DSR=[['DSR-031','Access','ขอเข้าถึง','Customer (B2B)',12,'open'],['DSR-030','Deletion','ขอลบ','Diner (report)',21,'open'],['DSR-029','Withdraw marketing','ถอนความยินยอมการตลาด','Lead',0,'done']];
+const CONS=[['Orders & delivery','การสั่งซื้อและจัดส่ง','Contract','สัญญา','—','—'],['Tax invoices','ใบกำกับภาษี','Legal obligation','หน้าที่ตามกฎหมาย','—','—'],['Marketing by LINE/email','การตลาดทาง LINE/อีเมล','Consent','ความยินยอม','214','17'],['Diner phone for report reply','เบอร์ลูกค้าเพื่อตอบเรื่อง','Consent','ความยินยอม','58','0'],['Analytics cookies','คุกกี้วิเคราะห์','Consent','ความยินยอม','3,904','—']];
+const RET=[['Accounting and tax documents','เอกสารบัญชีและภาษี','5 years (Revenue Code)','5 ปี (ประมวลรัษฎากร)'],['Lot QA records','บันทึกผลตรวจล็อต','5 years','5 ปี'],['Diner reports','รายงานจากลูกค้า','2 years','2 ปี'],['Marketing contacts','รายชื่อการตลาด','Until consent withdrawn','จนกว่าจะถอนความยินยอม'],['System access logs','บันทึกการเข้าระบบ','90 days minimum','อย่างน้อย 90 วัน']];
+const USERS=[['Napa S.','Admin','ผู้ดูแลระบบ','All','ทั้งหมด'],['Arthit K.','QA lead','หัวหน้า QA','Lots, farms, alerts','ล็อต ฟาร์ม แจ้งเตือน'],['Ploy R.','Customer success','ดูแลลูกค้า','Customers, alerts','ลูกค้า แจ้งเตือน'],['Kittipong W.','Sales','ฝ่ายขาย','Orders, leads','คำสั่งซื้อ คำขอตัวอย่าง'],['Malee T.','Finance','การเงิน','Orders, invoices','คำสั่งซื้อ ใบกำกับภาษี'],['Somsak P.','Warehouse','คลังสินค้า','Stock, orders (read)','คลัง คำสั่งซื้อ (ดูอย่างเดียว)']];
+const LOG=[['10:42','Arthit K.','Put lot IR-2611-0371 on hold','ระงับล็อต IR-2611-0371'],['10:15','Malee T.','Issued e-Tax invoice IR-24117','ออกใบกำกับภาษี IR-24117'],['09:58','Ploy R.','Replied to alert, Krua Baan Asok','ตอบแจ้งเตือน ครัวบ้าน อโศก'],['09:30','Napa S.','Exported consent report','ส่งออกรายงานความยินยอม'],['08:05','Somsak P.','Signed in (2FA)','เข้าระบบ (2FA)']];
+const MONTHS=[['Jul',18000],['Aug',26000],['Sep',33500],['Oct',41000],['Nov',47800],['Dec',56200]];
+
+/* ---- renderers ---- */
+const chip=(t,c)=>`<span class="chip ${c||''}">${t}</span>`;
+function dash(){const dec=38400,rev=dec*PRICE,gp=dec*(PRICE-COGS);
+ const K=[['Bands shipped (MTD)','ซีลที่ส่ง (เดือนนี้)',ni(dec),Math.round(dec/BE*100)+'% '+tx('of break-even','ของจุดคุ้มทุน'),dec/BE],['Revenue ex VAT (MTD)','รายได้ก่อน VAT',ni(rev)+' ฿',tx('Gross margin 63.7%','กำไรขั้นต้น 63.7%')],['Gross profit (MTD)','กำไรขั้นต้น',ni(gp)+' ฿','0.58 ฿/'+tx('band','ชิ้น')],['Active subscriptions','สมาชิกรายเดือน','42',tx('+5 this month','+5 เดือนนี้')],['Open diner alerts','แจ้งเตือนค้าง',AL.filter(a=>a[8]=='open').length,tx('3 on one lot','3 รายการจากล็อตเดียว')],['Lots on hold','ล็อตที่ระงับ',LOTS.filter(l=>l[4]=='hold').length,tx('Lead above limit','ตะกั่วเกินเกณฑ์')]];
+ $('#kpis').innerHTML=K.map(k=>`<div class="card kpi"><span class="mut small">${tx(k[0],k[1])}</span><div class="v">${k[2]}</div><span class="small mut">${k[3]}</span>${k[4]!=null?`<div class="bar"><i style="width:${Math.min(100,k[4]*100)}%"></i></div>`:''}</div>`).join('');
+ const max=60000,H=130;$('#chart').innerHTML=MONTHS.map((m,i)=>`<div class="col"><span>${ni(m[1]/1000)}k</span><i class="${i==5?'cur':''}" style="height:${m[1]/max*H}px"></i><span style="height:20px;line-height:20px">${m[0]}</span></div>`).join('')+`<div class="be" style="bottom:${20+BE/max*H}px"><span>${tx('Break-even','จุดคุ้มทุน')} 51.7k</span></div>`;
+ const T=[['bad',tx('3 green-yellow alerts on lot IR-2611-0388 in 24 h','ล็อต IR-2611-0388 มีแจ้งเตือนสีเขียวเหลือง 3 ครั้งใน 24 ชม.'),'#alerts'],['bad',tx('Lot IR-2611-0371 on hold: lead 1.4 mg/kg','ล็อต IR-2611-0371 ระงับ: ตะกั่ว 1.4 mg/kg'),'#lots'],['warn',tx('Bang Len Lotus GAP certificate expires 30 Dec','ใบ GAP ของบางเลนโลตัสหมดอายุ 30 ธ.ค.'),'#farms'],['warn',tx('Butterfly pea extract below reorder point','สารสกัดอัญชันต่ำกว่าจุดสั่งซื้อ'),'#stock'],['info',tx('2 new sample requests to call today','คำขอตัวอย่างใหม่ 2 รายการ ต้องโทรวันนี้'),'#leads'],['info',tx('PDPA request DSR-031 due in 12 days','คำขอ PDPA DSR-031 ครบกำหนดใน 12 วัน'),'#pdpa']];
+ $('#todo').innerHTML=T.map(t=>`<a href="${t[2]}" style="display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit">${chip(t[0]=='bad'?tx('Urgent','ด่วน'):t[0]=='warn'?tx('Soon','เร็ว ๆ นี้'):tx('Today','วันนี้'),t[0])}<span style="flex:1">${t[1]}</span><span class="mut">›</span></a>`).join('')}
+let of='all';
+function orders(){const q=$('#oq').value.trim().toLowerCase();
+ $('#ofil').innerHTML=[['all','All','ทั้งหมด'],...ST].map(s=>`<button data-f="${s[0]}" class="${of==s[0]?'on':''}">${tx(s[1],s[2])} (${s[0]=='all'?ORD.length:ORD.filter(o=>o[5]==s[0]).length})</button>`).join('');
+ const r=ORD.filter(o=>(of=='all'||o[5]==of)&&(!q||(o[0]+o[1]).toLowerCase().includes(q)));
+ $('#oRows').innerHTML=r.map(o=>{const s=ST.find(x=>x[0]==o[5]),i=ST.indexOf(s),tot=(o[3]*PRICE+(o[2]=='one'?150:0))*1.07,nx=ST[i+1];
+  return`<tr><td><b>${o[0]}</b></td><td>${esc(o[1])}</td><td>${o[2]=='sub'?tx('Monthly','รายเดือน'):tx('One-time','ครั้งเดียว')}</td><td>${ni(o[3])}</td><td>${nf(tot)}</td><td>${o[4]}</td><td>${i>=1?chip(tx('Issued','ออกแล้ว'),'ok'):chip(tx('After payment','หลังชำระ'))}</td><td>${chip(tx(s[1],s[2]),s[3])}</td><td>${nx?`<button class="btn o" data-adv="${o[0]}">${tx('Mark ','เปลี่ยนเป็น ')}${tx(nx[1],nx[2])}</button>`:''}</td></tr>`}).join('');
+ $('#nOrd').textContent=ORD.filter(o=>o[5]=='new').length||''}
+$('#ofil').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){of=b.dataset.f;orders()}});
+$('#oRows').addEventListener('click',e=>{const b=e.target.closest('[data-adv]');if(!b)return;const o=ORD.find(x=>x[0]==b.dataset.adv);o[5]=ST[ST.findIndex(s=>s[0]==o[5])+1][0];if(o[6]){LV.o.find(x=>x.id==o[6]).status=o[5];patch('orders',o[6],{status:o[5]})}else toast('saved');orders()});
+$('#oq').addEventListener('input',orders);
+function customers(){$('#cRows').innerHTML=CUS.map(c=>{const h=c[5]>=6||c[4]<4?['bad','At risk','เสี่ยง']:c[5]>=3?['warn','Watch','เฝ้าดู']:['ok','Healthy','ดี'];return`<tr><td><b>${esc(c[0])}</b></td><td>${tx(c[1],c[2])}</td><td>${ni(c[3])}</td><td>${nf(c[3]*PRICE)}</td><td>${c[4]}%</td><td>${c[5]}</td><td>${chip(tx(h[1],h[2]),h[0])}</td><td>${c[6]?chip(tx('Yes','ใช่'),'ok'):chip(tx('No','ไม่'))}</td></tr>`}).join('')}
+function leads(){$('#kan').innerHTML=LS.map((s,si)=>{const it=LEADS.filter(l=>l[4]==s[0]);return`<div class="colk"><h3>${tx(s[1],s[2])}<span>${it.length}</span></h3>${it.map(l=>`<div class="kc"><b>${esc(l[0])}</b>${esc(l[1])} · ${esc(l[2])}<br><span class="mut small">${tx('Orders/day','ออเดอร์/วัน')} ${l[3]} · ${tx('waiting','รอ')} ${l[5]}</span>${si<3?`<div style="margin-top:8px"><button class="btn o" data-mv="${esc(l[0])}">${tx('Move to','ย้ายไป')} ${tx(LS[si+1][1],LS[si+1][2])} ›</button></div>`:''}</div>`).join('')}</div>`}).join('');
+ $('#nLead').textContent=LEADS.filter(l=>l[4]=='new').length||''}
+$('#kan').addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(!b)return;const l=LEADS.find(x=>x[0]==b.dataset.mv);l[4]=LS[LS.findIndex(s=>s[0]==l[4])+1][0];l[5]='0h';if(l[6]){l[7].status=l[4];patch('sample_requests',l[6],{status:l[4]})}else toast('saved');leads()});
+function pass(t){return t[0]<=LIM[0]&&t[1]<=LIM[1]&&t[2]<=LIM[2]&&t[3]==1&&t[4]<=60&&t[5]<=3}
+const cell=(v,ok)=>`<td style="${ok?'':'color:var(--red);font-weight:700'}">${v}</td>`;
+function lots(){$('#lRows').innerHTML=LOTS.map(l=>{const t=l[3],p=pass(t),s=l[4]=='released'?['ok','Released','ปล่อยแล้ว']:l[4]=='hold'?['bad','On hold','ระงับ']:['warn','Testing','กำลังทดสอบ'];
+ return`<tr><td><b>${l[0]}</b></td><td>${l[1]}</td><td>${ni(l[2])}</td>${cell(t[0],t[0]<=LIM[0])}${cell(t[1],t[1]<=LIM[1])}${cell(t[2],t[2]<=LIM[2])}${cell(t[3]?tx('None','ไม่พบ'):tx('Found','พบ'),t[3])}${cell(t[4]+' min',t[4]<=60)}${cell('ΔE '+t[5],t[5]<=3)}<td>${chip(tx(s[1],s[2]),s[0])}</td><td style="white-space:nowrap">${l[4]!='released'?`<button class="btn" data-rel="${l[0]}" ${p?'':'aria-disabled="true"'} style="${p?'':'opacity:.4'}">${tx('Release','ปล่อยล็อต')}</button>`:`<button class="btn r" data-hold="${l[0]}">${tx('Hold','ระงับ')}</button>`}</td></tr>`}).join('');
+ $('#nLot').textContent=LOTS.filter(l=>l[4]=='hold').length||''}
+$('#lRows').addEventListener('click',e=>{let b=e.target.closest('[data-rel]');if(b){const l=LOTS.find(x=>x[0]==b.dataset.rel);if(!pass(l[3])){toast('cant');return}l[4]='released';lots();toast('saved');return}b=e.target.closest('[data-hold]');if(b){LOTS.find(x=>x[0]==b.dataset.hold)[4]='hold';lots();toast('hold')}});
+function farms(){const now=new Date('2026-12-17');$('#fRows').innerHTML=FARMS.map(f=>{const d=(new Date(f[4])-now)/864e5,s=d<30?['bad','Renew now','ต่ออายุด่วน']:d<90?['warn','Renew soon','ใกล้หมดอายุ']:['ok','Approved','อนุมัติ'];return`<tr><td><b>${esc(f[0])}</b></td><td>${tx(f[1],f[2])}</td><td>${f[3]}</td><td>${f[4]}</td><td>${f[5]} / 37</td><td>${ni(f[6])}</td><td>${chip(tx(s[1],s[2]),s[0])}</td></tr>`}).join('')}
+function stock(){$('#sRows').innerHTML=STOCK.map((s,i)=>{const low=s[3]&&s[2]<s[3];return`<tr><td>${tx(s[0],s[1])}</td><td><b>${ni(s[2])}</b></td><td>${s[3]?ni(s[3]):'—'}</td><td style="min-width:120px"><div class="bar"><i style="width:${s[3]?Math.min(100,s[2]/s[3]/2.5*100):100}%;${low?'background:var(--red)':''}"></i></div></td><td>${s[4]}</td><td>${low?`<button class="btn o" data-toast="po">${tx('Reorder','สั่งซื้อ')}</button>`:''}</td></tr>`}).join('')}
+function alerts(){const open=AL.filter(a=>a[8]=='open');
+ $('#lotWarn').innerHTML=`<b>!</b><span>${tx('Lot IR-2611-0388 has 3 green-yellow reports from 3 different shops in 24 hours. Check storage and test retained samples before deciding on a hold.','ล็อต IR-2611-0388 มีรายงานสีเขียวเหลือง 3 ครั้งจาก 3 ร้านใน 24 ชม. ตรวจการเก็บรักษาและตัวอย่างเก็บรักษาก่อนตัดสินใจระงับล็อต')}</span>`;
+ $('#aRows').innerHTML=AL.map((a,i)=>{const c=COL[a[3]];const left=a[8]=='closed'?'—':a[6]<0?`<b style="color:var(--red)">${tx('Overdue','เกินเวลา')} ${-a[6]}h</b>`:a[6]+'h';
+  return`<tr><td>${a[0]}</td><td>${esc(a[1])}</td><td>${a[2]}</td><td><span class="sw ${a[3]=='torn'?'torn':''}" style="background:${c[0]}"></span> ${tx(c[1],c[2])}</td><td>${tx(a[4],a[5])}</td><td>${left}</td><td><select class="inp" style="min-height:34px;font-size:14px;width:auto" data-own="${i}" aria-label="Owner">${['—','Ploy','Arthit','Kittipong'].map(o=>`<option ${o==a[7]?'selected':''}>${o}</option>`).join('')}</select></td><td>${a[8]=='open'?chip(tx('Open','เปิด'),'warn'):chip(tx('Closed','ปิด'),'ok')}</td><td>${a[8]=='open'?`<button class="btn o" data-close="${i}">${tx('Close','ปิดเรื่อง')}</button>`:''}</td></tr>`}).join('');
+ $('#nAl').textContent=open.length||''}
+$('#aRows').addEventListener('click',e=>{const b=e.target.closest('[data-close]');if(!b)return;const a=AL[+b.dataset.close];a[8]='closed';if(a[9]){LV.a.find(x=>x.id==a[9]).status='closed';patch('diner_reports',a[9],{status:'closed'})}else toast('saved');alerts();dash()});
+$('#aRows').addEventListener('change',e=>{const s=e.target.closest('[data-own]');if(s){const a=AL[+s.dataset.own];a[7]=s.value;if(a[9]){LV.a.find(x=>x.id==a[9]).owner=s.value;patch('diner_reports',a[9],{owner:s.value})}else toast('saved')}});
+const hbar=(rows,max,col)=>rows.map(r=>`<div style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 52px;gap:10px;align-items:center;margin:8px 0;font-size:13.5px"><span>${r[0]}</span><div class="bar" style="margin:0;height:14px"><i style="width:${r[1]/max*100}%;background:${r[2]||col||'var(--g)'}"></i></div><b style="text-align:right">${r[3]||r[1]}</b></div>`).join('');
+function insights(){
+ const av=k=>{const v=LV.sv.map(x=>x[k]).filter(x=>x!=null);return v.length?+(v.reduce((a,b)=>a+b,0)/v.length).toFixed(2):null};const Y=[[tx('Choose over foam','เลือกมากกว่ากล่องโฟม'),3.68,av('q1')??4.31],[tx('Buy if usual shop offers it','ซื้อถ้าร้านประจำมี'),3.79,av('q2')??4.22],[tx('Recommend the shop','แนะนำร้านให้เพื่อน'),3.56,av('q3')??4.05]];
+ $('#y1').innerHTML=Y.map(y=>`<div style="margin:10px 0"><div style="font-size:13.5px;margin-bottom:4px">${y[0]}</div>${hbar([[tx('Survey','แบบสำรวจ'),y[1],'#b8cdbf'],[tx('Live','หลังเปิดตัว'),y[2],'var(--g)']],5)}</div>`).join('');
+ const n=LV.sc.length,pc=c=>n?+(LV.sc.filter(x=>x.colour==c).length/n*100).toFixed(1):{blue:88.6,purple:9.1,green:1.6,torn:.7}[c];if(n)$('#scanc').nextElementSibling.textContent=tx('Live: ','จริง: ')+n+tx(' scans',' ครั้ง');if(LV.sv.length)$('#y1').nextElementSibling.textContent=tx('Live: 3 questions after scanning, n = ','จริง: คำถาม 3 ข้อหลังสแกน n = ')+LV.sv.length;$('#scanc').innerHTML=hbar([[tx('Blue','น้ำเงิน'),pc('blue'),'#2f3fb5',pc('blue')+'%'],[tx('Purple','ม่วง'),pc('purple'),'#6b3fa0',pc('purple')+'%'],[tx('Green-yellow','เขียวเหลือง'),pc('green'),'#9bb23a',pc('green')+'%'],[tx('Torn','ขาด'),pc('torn'),'#888',pc('torn')+'%']],100);
+ $('#bar16').innerHTML=hbar([[tx('Higher price','ราคาสูงกว่า'),53,'var(--red)','53%'],[tx('Doubt indicator works','สงสัยว่าแถบสีทำงานจริง'),48,'var(--red)','48%'],[tx('Food safety of leaf','ความปลอดภัยของใบบัว'),41,'var(--red)','41%'],[tx('Habit','ความเคยชิน'),22,'var(--red)','22%'],[tx('None','ไม่มี'),11,'#b8cdbf','11%']],60);
+ $('#bar15').innerHTML=hbar([[tx('Colour indicator','แถบเปลี่ยนสี'),30,'#2f3fb5','30%'],[tx('Lower price','ราคาถูกกว่า'),24,0,'24%'],[tx('Printed expiry date','วันหมดอายุที่พิมพ์'),21,0,'21%'],[tx('Plastic-free','ไม่มีพลาสติก'),19,0,'19%'],[tx('QR lab reports','QR ผลแล็บ'),5,0,'5%']],35)}
+function pdpa(){$('#dRows').innerHTML=DSR.map(d=>`<tr><td>${d[0]}</td><td>${tx(d[1],d[2])}</td><td>${d[3]}</td><td>${d[5]=='done'?'—':d[4]+tx(' days',' วัน')}</td><td>${d[5]=='done'?chip(tx('Done','เสร็จ'),'ok'):chip(tx('Open','เปิด'),d[4]<14?'warn':'info')}</td><td>${d[5]!='done'?`<button class="btn o" data-dsr="${d[0]}">${tx('Complete','ดำเนินการแล้ว')}</button>`:''}</td></tr>`).join('');
+ $('#consRows').innerHTML=CONS.map(c=>`<tr><td>${tx(c[0],c[1])}</td><td>${tx(c[2],c[3])}</td><td>${c[4]}</td><td>${c[5]}</td></tr>`).join('');
+ $('#retRows').innerHTML=RET.map(r=>`<tr><td>${tx(r[0],r[1])}</td><td><b>${tx(r[2],r[3])}</b></td></tr>`).join('');
+ $('#nDsr').textContent=DSR.filter(d=>d[5]=='open').length||''}
+$('#dRows').addEventListener('click',e=>{const b=e.target.closest('[data-dsr]');if(!b)return;DSR.find(d=>d[0]==b.dataset.dsr)[5]='done';pdpa();toast('saved')});
+function users(){$('#uRows').innerHTML=USERS.map(u=>`<tr><td><b>${u[0]}</b></td><td>${tx(u[1],u[2])}</td><td>${tx(u[3],u[4])}</td><td>${chip(tx('On','เปิด'),'ok')}</td></tr>`).join('');
+ $('#logRows').innerHTML=LOG.map(l=>`<tr><td class="mut">${l[0]}</td><td><b>${l[1]}</b></td><td>${tx(l[2],l[3])}</td></tr>`).join('')}
+
+/* ---- lang, router, login ---- */
+const DB=window.IRIS_DB||{},LIVE=!!(DB.url&&DB.key),API=(DB.url||'').replace(/\/$/,'');
+let TOK=null,ME='',SHOWS=true,LV={o:[],r:[],a:[],sc:[],sv:[],m:[]};
+const ORD0=ORD.slice(),LEADS0=LEADS.slice(),AL0=AL.slice();
+try{TOK=sessionStorage.getItem('iris-tok');ME=sessionStorage.getItem('iris-me')||'';SHOWS=localStorage.getItem('iris-samp')!=='0'}catch(e){}
+async function api(path,opt={}){const r=await fetch(API+path,{...opt,headers:{apikey:DB.key,'Content-Type':'application/json',...(TOK?{Authorization:'Bearer '+TOK}:{}),...(opt.headers||{})}});if(r.status==401){signOut();throw new Error('401')}if(!r.ok)throw new Error(await r.text());return r.status==204?null:r.json()}
+const patch=(t,id,body)=>api('/rest/v1/'+t+'?id=eq.'+id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(body)}).then(()=>toast('saved')).catch(()=>toast('fail'));
+const fmt=d=>new Date(d).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const ago=d=>{const h=(Date.now()-new Date(d))/36e5;return h<1?Math.round(h*60)+'m':h<48?Math.round(h)+'h':Math.round(h/24)+'d'};
+const CMAP={'Strip is green-yellow':['Spoilage','สีเขียวเหลือง'],'Seal torn or opened':['Opened','ถูกเปิด']};
+function merge(){
+ const lo=LV.o.map(o=>[o.ref,o.reg_name,o.plan,o.qty,o.payment,o.status,o.id]);
+ const ll=LV.r.map(r=>[r.business,r.business_type||'',(r.address||'').split(',').slice(-1)[0].trim().slice(0,24),r.orders_per_day||'',r.status=='lost'?'won':r.status,ago(r.created_at),r.id,r]);
+ const la=LV.a.map(a=>{const c=CMAP[a.problem]||[a.problem,a.problem];return[fmt(a.created_at),a.shop,a.lot,a.colour=='blue'||a.colour=='purple'||a.colour=='torn'?a.colour:'green',c[0],c[1],Math.round(24-(Date.now()-new Date(a.created_at))/36e5),a.owner||'—',a.status,a.id,a.phone]});
+ ORD.length=0;ORD.push(...lo,...(SHOWS?ORD0:[]));LEADS.length=0;LEADS.push(...ll,...(SHOWS?LEADS0:[]));AL.length=0;AL.push(...la,...(SHOWS?AL0:[]));
+ $('#msgBox').hidden=!LV.m.length;$('#mRows').innerHTML=LV.m.map(m=>`<tr><td>${fmt(m.created_at)}</td><td>${esc(m.email)}</td><td>${esc(m.message)}</td></tr>`).join('');
+ $('#liveBox').innerHTML=LIVE&&TOK?`<div class="card" style="margin-bottom:16px;border-left:5px solid var(--g)"><b>${tx('Live database connected','เชื่อมต่อฐานข้อมูลจริงแล้ว')}</b><div class="small mut" style="margin-top:4px">${tx('Real entries from the customer website','รายการจริงจากเว็บไซต์ลูกค้า')}: ${tx('orders','คำสั่งซื้อ')} <b>${LV.o.length}</b> · ${tx('sample requests','คำขอตัวอย่าง')} <b>${LV.r.length}</b> · ${tx('diner reports','รายงานจากผู้บริโภค')} <b>${LV.a.length}</b> · ${tx('scans','การสแกน')} <b>${LV.sc.length}</b> · ${tx('survey answers','คำตอบแบบสอบถาม')} <b>${LV.sv.length}</b> · ${tx('messages','ข้อความ')} <b>${LV.m.length}</b>. ${tx('KPI cards and charts below are sample figures.','ตัวเลข KPI และกราฟด้านล่างเป็นข้อมูลตัวอย่าง')}</div><button class="btn o" style="margin-top:10px" id="reload">${tx('Refresh','รีเฟรช')}</button></div>`:''}
+async function load(){if(!LIVE||!TOK)return;const q=t=>api('/rest/v1/'+t+'?select=*&order=created_at.desc&limit=500');
+ try{const[o,r,a,sc,sv,m]=await Promise.all(['orders','sample_requests','diner_reports','scans','survey_answers','contact_messages'].map(q));LV={o,r,a,sc,sv,m};render()}catch(e){if(e.message!='401')toast('fail')}}
+function signOut(){TOK=null;try{sessionStorage.removeItem('iris-tok');sessionStorage.removeItem('iris-in')}catch(e){}document.body.classList.remove('in');$('#l1').hidden=false;$('#l2').hidden=true}
+const els=$$('[th]');els.forEach(e=>e.dataset.en=e.innerHTML);
+function render(){merge();dash();orders();customers();leads();lots();farms();stock();alerts();insights();pdpa();users();$('#oq').placeholder=tx('Search order or customer','ค้นหาเลขที่หรือลูกค้า')}
+function setLang(l){L=l;document.documentElement.lang=l;els.forEach(e=>e.innerHTML=l=='th'?e.getAttribute('th'):e.dataset.en);$('#en').classList.toggle('on',l=='en');$('#th').classList.toggle('on',l=='th');render();try{localStorage.setItem('iris-admin-lang',l)}catch(e){}}
+$('#en').onclick=()=>setLang('en');$('#th').onclick=()=>setLang('th');
+const views=$$('.view').map(v=>v.dataset.view);
+function route(){const h=location.hash.slice(1)||'dashboard';if(!views.includes(h))return;$$('.view').forEach(v=>v.classList.toggle('on',v.dataset.view==h));$$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav==h));$('#side').classList.remove('open');scrollTo(0,0)}
+addEventListener('hashchange',route);
+$('#burger').onclick=()=>$('#side').classList.toggle('open');
+$('#otp').innerHTML=[4,8,2,9,1,6].map((n,i)=>`<input class="inp" maxlength="1" inputmode="numeric" value="${n}" aria-label="Digit ${i+1}">`).join('');
+$('#go1').onclick=async()=>{if(!LIVE){$('#l1').hidden=true;$('#l2').hidden=false;return}
+ const b=$('#go1');b.disabled=true;$('#lErr').textContent='';
+ try{const r=await fetch(API+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:DB.key,'Content-Type':'application/json'},body:JSON.stringify({email:$('#lu').value.trim(),password:$('#lp').value})});const j=await r.json();
+  if(!r.ok||!j.access_token)throw 0;TOK=j.access_token;ME=j.user.email;const st=await api('/rest/v1/staff?select=email,name');if(!st.length){TOK=null;throw 0}ME=st[0].name||ME;
+  try{sessionStorage.setItem('iris-tok',TOK);sessionStorage.setItem('iris-me',ME)}catch(e){}$('#lp').value='';enter();load()}
+ catch(e){$('#lErr').textContent=MSG.bad[th()?1:0]}finally{b.disabled=false}};
+function enter(){document.body.classList.add('in');try{sessionStorage.setItem('iris-in','1')}catch(e){}if(LIVE){$('#whoN').textContent=ME;$('#whoA').textContent=(ME[0]||'?').toUpperCase()}route()}
+document.addEventListener('click',e=>{if(e.target.id=='reload')load()});
+$('#samp').addEventListener('change',e=>{SHOWS=e.target.checked;try{localStorage.setItem('iris-samp',SHOWS?'1':'0')}catch(x){}render()});
+$('#go2').onclick=enter;
+$('#out').onclick=signOut;
+let s='en';try{s=localStorage.getItem('iris-admin-lang')||'en';if(sessionStorage.getItem('iris-in')&&(!LIVE||TOK))document.body.classList.add('in')}catch(e){}
+if(LIVE){$('#lu').value='';$('#lp').value='';$('#lu').placeholder='you@company.com';$('#sampWrap').hidden=false;$('#samp').checked=SHOWS;$('#go1').setAttribute('th','เข้าสู่ระบบ');$('#go1').textContent='Sign in';$('#go1').dataset.en='Sign in';const n=$('#lNote');n.setAttribute('th','ใช้บัญชีพนักงานที่ผู้ดูแลระบบสร้างใน Supabase');n.textContent='Use the staff account your admin created in Supabase.';n.dataset.en=n.textContent;if(TOK){$('#whoN').textContent=ME;$('#whoA').textContent=(ME[0]||'?').toUpperCase()}}
+if(/[?&]lang=th/.test(location.search))s='th';if(!LIVE&&/[?&]in=1/.test(location.search))document.body.classList.add('in');
+route();setLang(s);load();
+}
+</script>
+</body>
+</html>
