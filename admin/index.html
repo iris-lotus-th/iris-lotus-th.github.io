@@ -318,9 +318,9 @@ function users(){$('#uRows').innerHTML=USERS.map(u=>`<tr><td><b>${u[0]}</b></td>
 
 /* ---- lang, router, login ---- */
 const DB=window.IRIS_DB||{},LIVE=!!(DB.url&&DB.key),API=(DB.url||'').replace(/\/$/,'');
-let TOK=null,ME='',SHOWS=true,LV={o:[],r:[],a:[],sc:[],sv:[],m:[]};
+let TOK=null,ME='',SHOWS=false,LV={o:[],r:[],a:[],sc:[],sv:[],m:[]};
 const ORD0=ORD.slice(),LEADS0=LEADS.slice(),AL0=AL.slice();
-try{TOK=sessionStorage.getItem('iris-tok');ME=sessionStorage.getItem('iris-me')||'';SHOWS=localStorage.getItem('iris-samp')!=='0'}catch(e){}
+try{TOK=sessionStorage.getItem('iris-tok');ME=sessionStorage.getItem('iris-me')||'';SHOWS=localStorage.getItem('iris-samp')==='1'}catch(e){}
 async function api(path,opt={}){const r=await fetch(API+path,{...opt,headers:{apikey:DB.key,'Content-Type':'application/json',...(TOK?{Authorization:'Bearer '+TOK}:{}),...(opt.headers||{})}});if(r.status==401){signOut();throw new Error('401')}if(!r.ok)throw new Error(await r.text());return r.status==204?null:r.json()}
 const patch=(t,id,body)=>api('/rest/v1/'+t+'?id=eq.'+id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(body)}).then(()=>toast('saved')).catch(()=>toast('fail'));
 const fmt=d=>new Date(d).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
